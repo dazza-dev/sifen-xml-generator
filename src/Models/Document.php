@@ -2,12 +2,10 @@
 
 namespace DazzaDev\SifenXmlGenerator\Models;
 
-use DateTimeImmutable;
-use DateTimeInterface;
-use DateTimeZone;
 use DazzaDev\SifenXmlGenerator\Enums\Environments;
 use DazzaDev\SifenXmlGenerator\Support\Amount;
 use DazzaDev\SifenXmlGenerator\Support\Cdc;
+use DazzaDev\SifenXmlGenerator\Support\Date;
 use DazzaDev\SifenXmlGenerator\Support\SecurityCode;
 use InvalidArgumentException;
 
@@ -97,8 +95,8 @@ class Document
         $this->environment = $environment;
         $this->documentType = new CatalogItem('tipos-documento', $documentType);
         $this->emissionType = new CatalogItem('tipos-emision', $data['emission_type'] ?? 1);
-        $this->date = $this->formatDate($data['date']);
-        $this->signatureDate = $this->formatDate($data['signature_date'] ?? 'now');
+        $this->date = Date::format($data['date']);
+        $this->signatureDate = Date::format($data['signature_date'] ?? 'now');
         $this->issuerInfo = $data['issuer_info'] ?? null;
         $this->fiscalInfo = $data['fiscal_info'] ?? null;
 
@@ -209,19 +207,6 @@ class Document
         }
 
         $this->exchangeRate = Amount::format(Amount::from($data['exchange_rate'] ?? throw new InvalidArgumentException("Falta 'exchange_rate' para la moneda {$this->currency->getCode()}.")), 4);
-    }
-
-    /**
-     * Normalize a date to the SIFEN format AAAA-MM-DDThh:mm:ss in Asunción time
-     */
-    private function formatDate(string|DateTimeInterface $date): string
-    {
-        $timezone = new DateTimeZone(self::TIMEZONE);
-        $value = $date instanceof DateTimeInterface
-            ? DateTimeImmutable::createFromInterface($date)->setTimezone($timezone)
-            : new DateTimeImmutable($date, $timezone);
-
-        return $value->format('Y-m-d\TH:i:s');
     }
 
     /**

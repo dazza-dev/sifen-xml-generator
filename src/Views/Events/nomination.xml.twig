@@ -1,0 +1,5 @@
+<rGEveNom>
+    <Id>{{ event.cdc }}</Id>
+    <mOtEve>{{ event.reason }}</mOtEve>
+    {% include 'Components/receiver-fields.xml.twig' with {receiver: event.receiver} only %}
+</rGEveNom>

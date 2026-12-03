@@ -1,0 +1,10 @@
+<rGeVeInu>
+    <dNumTim>{{ event.stamp_number }}</dNumTim>
+    <dEst>{{ event.establishment }}</dEst>
+    <dPunExp>{{ event.emission_point }}</dPunExp>
+    <dNumIn>{{ event.start_number }}</dNumIn>
+    <dNumFin>{{ event.end_number }}</dNumFin>
+    <iTiDE>{{ event.document_type }}</iTiDE>
+    <mOtEve>{{ event.reason }}</mOtEve>
+    {% if event.serie is not empty %}<dSerieNum>{{ event.serie }}</dSerieNum>{% endif %}
+</rGeVeInu>

@@ -1,0 +1,5 @@
+<rGeVeConf>
+    <Id>{{ event.cdc }}</Id>
+    <iTipConf>{{ event.type }}</iTipConf>
+    {% if event.receipt_date is not null %}<dFecRecep>{{ event.receipt_date }}</dFecRecep>{% endif %}
+</rGeVeConf>

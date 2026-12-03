@@ -145,6 +145,33 @@ $cdc = $builder->getCdc();   // 44 dígitos
 - Traslado entre locales (motivo 7): el RUC del receptor tiene que ser el del emisor.
 - Documentos asociados opcionales, solo facturas.
 
+### Eventos
+
+`EventBuilderFactory::create($tipo, $datos)->getXml()` devuelve el `<gGroupGesEve>` sin firmar, validado contra el XSD. Todos llevan `id` (1 a 10 dígitos) y opcionalmente `signature_date`.
+
+| Tipo | Datos |
+|---|---|
+| `CANCELLATION` | `cdc`, `reason` |
+| `DISABLEMENT` | `stamp_number`, `establishment`, `emission_point`, `start_number`, `end_number` (hasta 1000 números), `document_type`, `reason`, `serie` |
+| `NOMINATION` | `cdc` de una factura, `reason`, `receiver` (mismos datos que el receptor del DE, no innominado) |
+| `TRANSPORT_UPDATE` | `cdc`, `reason` 1 a 4 y según el motivo `delivery`, `driver`, `carrier` o `vehicle` |
+| `RECEIPT_NOTIFICATION` | `cdc`, `emission_date`, `receipt_date`, `receiver`, `total_gs` |
+| `CONFORMITY` | `cdc`, `type` (1 total, 2 parcial con `receipt_date`) |
+| `DISCONFORMITY` | `cdc`, `reason` |
+| `UNAWARENESS` | `cdc`, `emission_date`, `receipt_date`, `receiver`, `reason` |
+
+```php
+use DazzaDev\SifenXmlGenerator\Factories\EventBuilderFactory;
+
+$xml = EventBuilderFactory::create(EventBuilderFactory::CANCELLATION, [
+    'id' => 1,
+    'cdc' => '01800695631001001000005022026113010000007777',
+    'reason' => 'Error en el precio',
+])->getXml();
+```
+
+El `receiver` de notificación y desconocimiento es `['type' => 1, 'name' => ..., 'ruc' => ...]` o `['type' => 2, 'name' => ..., 'document_type' => 1, 'document_number' => ...]`.
+
 ### Datos de los ítems
 
 | Clave | Por defecto | Descripción |

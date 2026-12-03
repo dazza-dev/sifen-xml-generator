@@ -1,0 +1,9 @@
+<iTipRec>{{ receiver.type }}</iTipRec>
+<dNomRec>{{ receiver.name }}</dNomRec>
+{% if receiver.ruc is not null %}
+<dRucRec>{{ receiver.ruc.number }}</dRucRec>
+<dDVRec>{{ receiver.ruc.check_digit }}</dDVRec>
+{% else %}
+<dTipIDRec>{{ receiver.document_type }}</dTipIDRec>
+<dNumID>{{ receiver.document_number }}</dNumID>
+{% endif %}

@@ -1,0 +1,32 @@
+<iNatRec>{{ receiver.nature.code }}</iNatRec>
+<iTiOpe>{{ receiver.operation_type.code }}</iTiOpe>
+<cPaisRec>{{ receiver.country.code }}</cPaisRec>
+<dDesPaisRe>{{ receiver.country.name }}</dDesPaisRe>
+{% if receiver.ruc is not null %}
+<iTiContRec>{{ receiver.taxpayer_type.code }}</iTiContRec>
+<dRucRec>{{ receiver.ruc.number }}</dRucRec>
+<dDVRec>{{ receiver.ruc.check_digit }}</dDVRec>
+{% endif %}
+{% if receiver.document_type is not null %}
+<iTipIDRec>{{ receiver.document_type.code }}</iTipIDRec>
+<dDTipIDRec>{{ receiver.document_type.name }}</dDTipIDRec>
+<dNumIDRec>{{ receiver.document_number }}</dNumIDRec>
+{% endif %}
+<dNomRec>{{ receiver.name }}</dNomRec>
+{% if receiver.trade_name is not empty %}<dNomFanRec>{{ receiver.trade_name }}</dNomFanRec>{% endif %}
+{% if receiver.address is not empty %}
+<dDirRec>{{ receiver.address }}</dDirRec>
+<dNumCasRec>{{ receiver.house_number }}</dNumCasRec>
+{% if receiver.location is not null %}
+<cDepRec>{{ receiver.location.department.code }}</cDepRec>
+<dDesDepRec>{{ receiver.location.department.name }}</dDesDepRec>
+<cDisRec>{{ receiver.location.district.code }}</cDisRec>
+<dDesDisRec>{{ receiver.location.district.name }}</dDesDisRec>
+<cCiuRec>{{ receiver.location.city.code }}</cCiuRec>
+<dDesCiuRec>{{ receiver.location.city.name }}</dDesCiuRec>
+{% endif %}
+{% endif %}
+{% if receiver.phone is not empty %}<dTelRec>{{ receiver.phone }}</dTelRec>{% endif %}
+{% if receiver.mobile is not empty %}<dCelRec>{{ receiver.mobile }}</dCelRec>{% endif %}
+{% if receiver.email is not empty %}<dEmailRec>{{ receiver.email }}</dEmailRec>{% endif %}
+{% if receiver.customer_code is not empty %}<dCodCliente>{{ receiver.customer_code }}</dCodCliente>{% endif %}

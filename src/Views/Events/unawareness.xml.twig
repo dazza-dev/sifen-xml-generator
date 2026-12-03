@@ -1,0 +1,7 @@
+<rGeVeDescon>
+    <Id>{{ event.cdc }}</Id>
+    <dFecEmi>{{ event.emission_date }}</dFecEmi>
+    <dFecRecep>{{ event.receipt_date }}</dFecRecep>
+    {% include 'Events/event-receiver.xml.twig' with {receiver: event.receiver} only %}
+    <mOtEve>{{ event.reason }}</mOtEve>
+</rGeVeDescon>

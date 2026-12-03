@@ -32,16 +32,36 @@ class XsdValidator
      */
     public static function validateUnsigned(DOMDocument $xml): array
     {
-        $de = $xml->getElementsByTagNameNS(self::NAMESPACE, 'DE')->item(0);
+        return self::validateNode($xml, 'DE', 'DE_Unsigned_v150.xsd');
+    }
 
-        if (! $de instanceof DOMElement) {
-            return ['El XML no contiene el nodo DE.'];
+    /**
+     * Validate only the rEve node of an event that is not signed yet.
+     *
+     * @return string[] Validation errors, empty when the XML is valid
+     */
+    public static function validateUnsignedEvent(DOMDocument $xml): array
+    {
+        return self::validateNode($xml, 'rEve', 'Evento_Unsigned_v150.xsd');
+    }
+
+    /**
+     * Validate the first node with the given name against a schema file.
+     *
+     * @return string[]
+     */
+    private static function validateNode(DOMDocument $xml, string $name, string $schema): array
+    {
+        $node = $xml->getElementsByTagNameNS(self::NAMESPACE, $name)->item(0);
+
+        if (! $node instanceof DOMElement) {
+            return ["El XML no contiene el nodo {$name}."];
         }
 
         $document = new DOMDocument('1.0', 'UTF-8');
-        $document->appendChild($document->importNode($de, true));
+        $document->appendChild($document->importNode($node, true));
 
-        return self::validate($document, 'DE_Unsigned_v150.xsd');
+        return self::validate($document, $schema);
     }
 
     /**
