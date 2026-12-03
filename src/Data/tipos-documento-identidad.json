@@ -1,0 +1,18 @@
+[
+  {
+    "code": "1",
+    "name": "Cédula paraguaya"
+  },
+  {
+    "code": "2",
+    "name": "Pasaporte"
+  },
+  {
+    "code": "3",
+    "name": "Cédula extranjera"
+  },
+  {
+    "code": "4",
+    "name": "Carnet de residencia"
+  }
+]

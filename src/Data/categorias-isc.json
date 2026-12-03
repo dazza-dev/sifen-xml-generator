@@ -1,0 +1,22 @@
+[
+  {
+    "code": "1",
+    "name": "SECCION I-(Cigarrillos,Tabacos,Esencias y Otros derivados del Tabaco)"
+  },
+  {
+    "code": "2",
+    "name": "SECCION II - (Bebidas con y sin alcohol)"
+  },
+  {
+    "code": "3",
+    "name": "SECCION III - (Alcoholes y Derivados del alcohol)"
+  },
+  {
+    "code": "4",
+    "name": "SECCION IV - (Combustibles)"
+  },
+  {
+    "code": "5",
+    "name": "SECCION V - (Artículos considerados de lujo)"
+  }
+]

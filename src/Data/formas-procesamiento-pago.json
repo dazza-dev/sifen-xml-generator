@@ -1,0 +1,14 @@
+[
+  {
+    "code": "1",
+    "name": "POS"
+  },
+  {
+    "code": "2",
+    "name": "Pago Electrónico"
+  },
+  {
+    "code": "9",
+    "name": "Otro"
+  }
+]

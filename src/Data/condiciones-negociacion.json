@@ -1,0 +1,46 @@
+[
+  {
+    "code": "CFR",
+    "name": "Costo y flete"
+  },
+  {
+    "code": "CIF",
+    "name": "Costo, seguro y flete"
+  },
+  {
+    "code": "CIP",
+    "name": "Transporte y seguros pagados hasta"
+  },
+  {
+    "code": "CPT",
+    "name": "Transporte pagado hasta"
+  },
+  {
+    "code": "DAP",
+    "name": "Entregada en el lugar convenido"
+  },
+  {
+    "code": "DAT",
+    "name": "Entregada en terminal"
+  },
+  {
+    "code": "DDP",
+    "name": "Entregada derechos pagados"
+  },
+  {
+    "code": "EXW",
+    "name": "En fabrica"
+  },
+  {
+    "code": "FAS",
+    "name": "Franco al costado del buque"
+  },
+  {
+    "code": "FCA",
+    "name": "Franco transportista"
+  },
+  {
+    "code": "FOB",
+    "name": "Franco a bordo"
+  }
+]

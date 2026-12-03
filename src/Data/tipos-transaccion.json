@@ -1,0 +1,54 @@
+[
+  {
+    "code": "1",
+    "name": "Venta de mercadería"
+  },
+  {
+    "code": "2",
+    "name": "Prestación de servicios"
+  },
+  {
+    "code": "3",
+    "name": "Mixto (Venta de mercadería y servicios)"
+  },
+  {
+    "code": "4",
+    "name": "Venta de activo fijo"
+  },
+  {
+    "code": "5",
+    "name": "Venta de divisas"
+  },
+  {
+    "code": "6",
+    "name": "Compra de divisas"
+  },
+  {
+    "code": "7",
+    "name": "Promoción o entrega de muestras"
+  },
+  {
+    "code": "8",
+    "name": "Donación"
+  },
+  {
+    "code": "9",
+    "name": "Anticipo"
+  },
+  {
+    "code": "10",
+    "name": "Compra de productos"
+  },
+  {
+    "code": "11",
+    "name": "Compra de servicios"
+  },
+  {
+    "code": "12",
+    "name": "Venta de crédito fiscal"
+  },
+  {
+    "code": "13",
+    "name": "Muestras médicas (Art. 3 RG 24/2014)"
+  }
+]

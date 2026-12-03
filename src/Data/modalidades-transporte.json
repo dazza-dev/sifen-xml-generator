@@ -1,0 +1,18 @@
+[
+  {
+    "code": "1",
+    "name": "Terrestre"
+  },
+  {
+    "code": "2",
+    "name": "Fluvial"
+  },
+  {
+    "code": "3",
+    "name": "Aéreo"
+  },
+  {
+    "code": "4",
+    "name": "Multimodal"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "code": "1",
+    "name": "Operación presencial"
+  },
+  {
+    "code": "2",
+    "name": "Operación electrónica"
+  },
+  {
+    "code": "3",
+    "name": "Operación telemarketing"
+  },
+  {
+    "code": "4",
+    "name": "Venta a domicilio"
+  },
+  {
+    "code": "5",
+    "name": "Operación bancaria"
+  },
+  {
+    "code": "6",
+    "name": "Operación cíclica"
+  },
+  {
+    "code": "9",
+    "name": "Otro"
+  }
+]

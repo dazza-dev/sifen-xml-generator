@@ -1,0 +1,30 @@
+[
+  {
+    "code": "1",
+    "name": "Factura electrónica"
+  },
+  {
+    "code": "4",
+    "name": "Autofactura electrónica"
+  },
+  {
+    "code": "5",
+    "name": "Nota de crédito electrónica"
+  },
+  {
+    "code": "6",
+    "name": "Nota de débito electrónica"
+  },
+  {
+    "code": "7",
+    "name": "Nota de remisión electrónica"
+  },
+  {
+    "code": "9",
+    "name": "Boleta de venta electrónica"
+  },
+  {
+    "code": "10",
+    "name": "Boleta resimple electrónica"
+  }
+]

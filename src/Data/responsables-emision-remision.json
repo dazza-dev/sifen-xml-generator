@@ -1,0 +1,22 @@
+[
+  {
+    "code": "1",
+    "name": "Emisor de la factura"
+  },
+  {
+    "code": "2",
+    "name": "Poseedor de la factura y bienes"
+  },
+  {
+    "code": "3",
+    "name": "Empresa transportista"
+  },
+  {
+    "code": "4",
+    "name": "Despachante de Aduanas"
+  },
+  {
+    "code": "5",
+    "name": "Agente de transporte o intermediario"
+  }
+]

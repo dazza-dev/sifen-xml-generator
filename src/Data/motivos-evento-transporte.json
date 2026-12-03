@@ -1,0 +1,18 @@
+[
+  {
+    "code": "1",
+    "name": "Cambio del local de la entrega"
+  },
+  {
+    "code": "2",
+    "name": "Cambio del chofer"
+  },
+  {
+    "code": "3",
+    "name": "Cambio del transportista"
+  },
+  {
+    "code": "4",
+    "name": "Cambio de vehículo"
+  }
+]

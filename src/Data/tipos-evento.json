@@ -1,0 +1,30 @@
+[
+  {
+    "code": "1",
+    "name": "Cancelación"
+  },
+  {
+    "code": "2",
+    "name": "Inutilización"
+  },
+  {
+    "code": "3",
+    "name": "Endoso"
+  },
+  {
+    "code": "10",
+    "name": "Acuse del DE"
+  },
+  {
+    "code": "11",
+    "name": "Conformidad del DE"
+  },
+  {
+    "code": "12",
+    "name": "Disconformidad del DE"
+  },
+  {
+    "code": "13",
+    "name": "Desconocimiento del DE"
+  }
+]

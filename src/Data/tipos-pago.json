@@ -1,0 +1,90 @@
+[
+  {
+    "code": "1",
+    "name": "Efectivo"
+  },
+  {
+    "code": "2",
+    "name": "Cheque"
+  },
+  {
+    "code": "3",
+    "name": "Tarjeta de crédito"
+  },
+  {
+    "code": "4",
+    "name": "Tarjeta de débito"
+  },
+  {
+    "code": "5",
+    "name": "Transferencia"
+  },
+  {
+    "code": "6",
+    "name": "Giro"
+  },
+  {
+    "code": "7",
+    "name": "Billetera electrónica"
+  },
+  {
+    "code": "8",
+    "name": "Tarjeta empresarial"
+  },
+  {
+    "code": "9",
+    "name": "Vale"
+  },
+  {
+    "code": "10",
+    "name": "Retención"
+  },
+  {
+    "code": "11",
+    "name": "Pago por anticipo"
+  },
+  {
+    "code": "12",
+    "name": "Valor fiscal"
+  },
+  {
+    "code": "13",
+    "name": "Valor comercial"
+  },
+  {
+    "code": "14",
+    "name": "Compensación"
+  },
+  {
+    "code": "15",
+    "name": "Permuta"
+  },
+  {
+    "code": "16",
+    "name": "Pago bancario"
+  },
+  {
+    "code": "17",
+    "name": "Pago Móvil"
+  },
+  {
+    "code": "18",
+    "name": "Donación"
+  },
+  {
+    "code": "19",
+    "name": "Promoción"
+  },
+  {
+    "code": "20",
+    "name": "Consumo Interno"
+  },
+  {
+    "code": "21",
+    "name": "Pago Electrónico"
+  },
+  {
+    "code": "99",
+    "name": "Otro"
+  }
+]
