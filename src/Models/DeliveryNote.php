@@ -17,6 +17,11 @@ class DeliveryNote extends Document
     public const TYPE = 7;
 
     /**
+     * Reason "Traslado por ventas", which requires an associated invoice or the future invoice date
+     */
+    public const SALES_REASON = 1;
+
+    /**
      * Reason "Importación", which requires the import dispatch number
      */
     public const IMPORT_REASON = 5;
@@ -70,6 +75,14 @@ class DeliveryNote extends Document
 
         if ($this->km < 1 || $this->km > 99999) {
             throw new InvalidArgumentException("'km' debe estar entre 1 y 99999.");
+        }
+
+        if ($reason === self::SALES_REASON && $this->associatedDocuments === [] && $this->futureInvoiceDate === null) {
+            throw new InvalidArgumentException("Falta 'future_invoice_date' (fecha futura de emisión de la factura): es obligatoria en un traslado por ventas sin documentos asociados.");
+        }
+
+        if ($this->futureInvoiceDate !== null && substr($this->futureInvoiceDate, 0, 7) > substr($this->date, 0, 7)) {
+            throw new InvalidArgumentException("El mes de 'future_invoice_date' no puede ser posterior al mes de emisión de la nota de remisión.");
         }
 
         if ($reason === self::INTERNAL_REASON && $this->receiver->ruc?->number !== $this->issuer->ruc->number) {

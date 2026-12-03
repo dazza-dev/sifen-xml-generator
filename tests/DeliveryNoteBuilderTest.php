@@ -53,6 +53,7 @@ class DeliveryNoteBuilderTest extends TestCase
             'reason' => 1,
             'responsible' => 1,
             'km' => 25,
+            'future_invoice_date' => '2026-12-10',
             'items' => [
                 ['code' => 'P001', 'description' => 'Cajas de mercadería', 'quantity' => 10],
             ],
@@ -65,7 +66,6 @@ class DeliveryNoteBuilderTest extends TestCase
     {
         $builder = DocumentBuilderFactory::create(Environments::TEST, DocumentBuilderFactory::DELIVERY_NOTE, $this->deliveryNoteData([
             'transaction_type' => 1,
-            'future_invoice_date' => '2026-12-10',
         ]));
         $xml = $builder->getXml();
 
@@ -158,6 +158,32 @@ class DeliveryNoteBuilderTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         DocumentBuilderFactory::createDeliveryNote(Environments::TEST, $this->deliveryNoteData(['reason' => 5]));
+    }
+
+    public function test_sale_without_invoice_or_future_invoice_date_is_rejected(): void
+    {
+        $this->expectExceptionMessage('future_invoice_date');
+
+        DocumentBuilderFactory::createDeliveryNote(Environments::TEST, $this->deliveryNoteData(['future_invoice_date' => null]));
+    }
+
+    public function test_sale_with_associated_invoice_needs_no_future_invoice_date(): void
+    {
+        $xml = DocumentBuilderFactory::createDeliveryNote(Environments::TEST, $this->deliveryNoteData([
+            'future_invoice_date' => null,
+            'associated_documents' => [
+                ['type' => 1, 'cdc' => Cdc::build(1, '80069563', 1, '001', '001', '0000050', 2, '20261130', 1, '000000777')],
+            ],
+        ]))->getXml();
+
+        $this->assertSame('0', $this->value($xml, 'count(//s:dFecEm)'));
+    }
+
+    public function test_future_invoice_date_after_emission_month_is_rejected(): void
+    {
+        $this->expectExceptionMessage('future_invoice_date');
+
+        DocumentBuilderFactory::createDeliveryNote(Environments::TEST, $this->deliveryNoteData(['future_invoice_date' => '2027-01-05']));
     }
 
     public function test_internal_transfer_to_another_ruc_is_rejected(): void

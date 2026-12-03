@@ -122,7 +122,8 @@ Datos opcionales del documento:
 'reason' => 1,          // motivo de emisión: 1 a 14, o 99 con 'reason_description'
 'responsible' => 1,     // 1 emisor de la factura … 5 agente de transporte
 'km' => 25,             // kilómetros estimados del recorrido
-// 'future_invoice_date' => '2026-12-10', 'freight_cost' => 50000,
+'future_invoice_date' => '2026-12-10', // obligatoria con motivo 1 sin documentos asociados; mes ≤ mes de emisión
+// 'freight_cost' => 50000,
 'transport' => [
     'type' => 2,                    // 1 propio, 2 tercero
     'modality' => 1,                // 1 terrestre, 2 fluvial, 3 aéreo, 4 multimodal
