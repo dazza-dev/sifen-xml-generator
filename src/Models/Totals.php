@@ -45,15 +45,27 @@ class Totals
     public bool $withIva;
 
     /**
+     * Whether the subtotals by IVA affectation are informed (not in self-invoices)
+     */
+    public bool $withSubtotals;
+
+    /**
      * Totals constructor
      *
      * @param  Item[]  $items
      * @param  int  $decimals  Decimals of the document currency
      * @param  string|null  $exchangeRate  Global exchange rate when the currency is not PYG
      */
-    public function __construct(array $items, int $decimals, bool $withIva, int|float|string $rounding = 0, ?string $exchangeRate = null)
-    {
+    public function __construct(
+        array $items,
+        int $decimals,
+        bool $withIva,
+        int|float|string $rounding = 0,
+        ?string $exchangeRate = null,
+        bool $withSubtotals = true
+    ) {
         $this->withIva = $withIva;
+        $this->withSubtotals = $withSubtotals;
         $round = fn (array $values) => Amount::round(Amount::sum($values), $decimals);
         $pick = fn (callable $filter, callable $value) => array_map($value, array_values(array_filter($items, $filter)));
 
@@ -75,7 +87,9 @@ class Totals
             ...$pick($partial10, $baseWithIva),
         ]);
 
-        $this->operationTotal = Amount::sum([$this->exempt, $this->exonerated, $this->taxed5, $this->taxed10]);
+        $this->operationTotal = $withSubtotals
+            ? Amount::sum([$this->exempt, $this->exonerated, $this->taxed5, $this->taxed10])
+            : $round(array_map(fn (Item $item) => $item->total, $items));
         $this->itemDiscounts = $round(array_map(fn (Item $item) => Amount::mul($item->discount, $item->quantity), $items));
         $this->rounding = Amount::from($rounding);
         $this->generalTotal = Amount::sub($this->operationTotal, $this->rounding);
@@ -113,6 +127,7 @@ class Totals
             'rounding' => Amount::format($this->rounding, 4),
             'general_total' => Amount::format($this->generalTotal),
             'with_iva' => $this->withIva,
+            'with_subtotals' => $this->withSubtotals,
             'iva_5' => Amount::format($this->iva5),
             'iva_10' => Amount::format($this->iva10),
             'rounding_iva_5' => '0',

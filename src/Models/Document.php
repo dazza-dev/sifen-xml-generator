@@ -131,7 +131,8 @@ class Document
             $this->getDecimals(),
             $this->hasIva(),
             $data['rounding'] ?? 0,
-            $this->exchangeRate
+            $this->exchangeRate,
+            $this->hasSubtotals()
         );
 
         $this->setAssociatedDocuments($data['associated_documents'] ?? []);
@@ -166,6 +167,28 @@ class Document
 
             $this->associatedDocuments[] = $document;
         }
+
+        $this->validateAssociatedDocuments();
+    }
+
+    /**
+     * Check the associated documents allowed by the document type
+     */
+    protected function validateAssociatedDocuments(): void
+    {
+        foreach ($this->associatedDocuments as $document) {
+            if ((int) $document->type->getCode() === AssociatedDocument::CERTIFICATE) {
+                throw new InvalidArgumentException('La constancia electrónica solo se asocia a una autofactura.');
+            }
+        }
+    }
+
+    /**
+     * Check if the totals inform subtotals by IVA affectation
+     */
+    public function hasSubtotals(): bool
+    {
+        return true;
     }
 
     /**

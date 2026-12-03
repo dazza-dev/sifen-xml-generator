@@ -78,8 +78,32 @@ $cdc = $builder->getCdc();   // 44 dígitos
 ],
 ```
 
+- Llevan un único documento asociado y tiene que ser una factura.
 - El CDC asociado tiene que ser del emisor o del RUC fusionado (`fused_ruc`, NT 023).
 - No admiten receptor innominado.
+
+### Autofactura
+
+`DocumentBuilderFactory::SELF_INVOICE` no lleva `receiver`: el receptor es el propio emisor. Agrega el vendedor y una constancia electrónica asociada:
+
+```php
+'seller' => [
+    'nature' => 1,                 // 1 no contribuyente, 2 extranjero
+    'document_type' => 1,          // 1 cédula, 2 pasaporte, 3 cédula extranjera, 4 carnet de residencia
+    'document_number' => '1234567',
+    'name' => 'Juan Pérez',
+    'address' => 'Compañía Costa Pucú',
+    'city' => 1,
+    // 'transaction_address' y 'transaction_city' si la operación fue en otro lugar
+],
+'associated_documents' => [
+    ['type' => 3, 'certificate_type' => 1],
+    // Microproductores: ['type' => 3, 'certificate_type' => 2, 'certificate_number' => '...', 'control_code' => '...'],
+],
+```
+
+- Solo contado, solo PYG (NT 012) y sin descuentos.
+- No informa IVA por ítem ni subtotales por afectación.
 
 ### Datos de los ítems
 

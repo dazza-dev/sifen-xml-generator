@@ -109,6 +109,29 @@ class NoteBuilderTest extends TestCase
         DocumentBuilderFactory::createCreditNote(Environments::TEST, $this->noteData(['associated_documents' => []]));
     }
 
+    public function test_note_with_two_associated_documents_is_rejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        DocumentBuilderFactory::createCreditNote(Environments::TEST, $this->noteData([
+            'associated_documents' => [
+                ['type' => 1, 'cdc' => $this->invoiceCdc()],
+                ['type' => 1, 'cdc' => $this->invoiceCdc()],
+            ],
+        ]));
+    }
+
+    public function test_note_associated_to_a_delivery_note_is_rejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        DocumentBuilderFactory::createCreditNote(Environments::TEST, $this->noteData([
+            'associated_documents' => [
+                ['type' => 1, 'cdc' => Cdc::build(7, '80069563', 1, '001', '001', '0000010', 2, '20261101', 1, '000000555')],
+            ],
+        ]));
+    }
+
     public function test_note_with_unnamed_receiver_is_rejected(): void
     {
         $this->expectException(InvalidArgumentException::class);

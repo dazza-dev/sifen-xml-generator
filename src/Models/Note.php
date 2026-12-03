@@ -17,10 +17,6 @@ abstract class Note extends Document
      */
     public function __construct(Environments $environment, int $documentType, array $data)
     {
-        if (empty($data['associated_documents'])) {
-            throw new InvalidArgumentException('La nota debe tener al menos un documento asociado.');
-        }
-
         unset($data['transaction_type']);
 
         parent::__construct($environment, $documentType, $data);
@@ -29,6 +25,27 @@ abstract class Note extends Document
 
         if ($this->receiver->isUnnamed()) {
             throw new InvalidArgumentException('Las notas de crédito y débito no admiten receptor innominado.');
+        }
+    }
+
+    /**
+     * Notes accept a single associated document and it must be an invoice
+     */
+    protected function validateAssociatedDocuments(): void
+    {
+        if (count($this->associatedDocuments) !== 1) {
+            throw new InvalidArgumentException('La nota debe tener un único documento asociado.');
+        }
+
+        $document = $this->associatedDocuments[0];
+        $isInvoice = match ((int) $document->type->getCode()) {
+            AssociatedDocument::ELECTRONIC => str_starts_with((string) $document->cdc, '01'),
+            AssociatedDocument::PRINTED => $document->printed['document_type']['code'] === '1',
+            default => false,
+        };
+
+        if (! $isInvoice) {
+            throw new InvalidArgumentException('El documento asociado a una nota debe ser una factura.');
         }
     }
 

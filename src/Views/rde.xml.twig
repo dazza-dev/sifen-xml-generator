@@ -10,6 +10,7 @@
         {% include 'Components/general-data.xml.twig' %}
         <gDtipDE>
             {% if invoice is defined %}{% include 'Components/invoice.xml.twig' %}{% endif %}
+            {% if self_invoice is defined %}{% include 'Components/self-invoice.xml.twig' %}{% endif %}
             {% if note is defined %}{% include 'Components/note.xml.twig' %}{% endif %}
             {% if operation_condition is defined %}{% include 'Components/operation-condition.xml.twig' %}{% endif %}
             {% include 'Components/items.xml.twig' %}

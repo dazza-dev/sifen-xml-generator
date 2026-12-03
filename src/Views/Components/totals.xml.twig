@@ -1,6 +1,8 @@
 <gTotSub>
+    {% if totals.with_subtotals %}
     <dSubExe>{{ totals.exempt }}</dSubExe>
     <dSubExo>{{ totals.exonerated }}</dSubExo>
+    {% endif %}
     {% if totals.with_iva %}
     <dSub5>{{ totals.taxed_5 }}</dSub5>
     <dSub10>{{ totals.taxed_10 }}</dSub10>
