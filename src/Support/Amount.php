@@ -101,4 +101,12 @@ class Amount
     {
         return bccomp($value, '0', self::SCALE) === 1;
     }
+
+    /**
+     * Check whether an amount is lower than zero.
+     */
+    public static function isNegative(string $value): bool
+    {
+        return bccomp($value, '0', self::SCALE) === -1;
+    }
 }

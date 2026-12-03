@@ -4,7 +4,6 @@ namespace DazzaDev\SifenXmlGenerator\Models;
 
 use DazzaDev\SifenXmlGenerator\Enums\Environments;
 use DazzaDev\SifenXmlGenerator\Models\Concerns\HasOperationCondition;
-use DazzaDev\SifenXmlGenerator\Support\Amount;
 use InvalidArgumentException;
 
 /**
@@ -39,8 +38,8 @@ class SelfInvoice extends Document
         parent::__construct($environment, self::TYPE, $data);
 
         foreach ($this->items as $item) {
-            if (Amount::isPositive($item->discount)) {
-                throw new InvalidArgumentException("La autofactura no admite descuentos (ítem {$item->code}).");
+            if ($item->hasReductions()) {
+                throw new InvalidArgumentException("La autofactura no admite descuentos ni anticipos (ítem {$item->code}).");
             }
         }
 

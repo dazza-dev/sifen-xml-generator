@@ -21,6 +21,14 @@ class Totals
 
     public string $itemDiscounts = '0';
 
+    public string $globalDiscounts = '0';
+
+    public string $itemAdvances = '0';
+
+    public string $globalAdvances = '0';
+
+    public string $globalDiscountPercentage = '0';
+
     public string $rounding = '0';
 
     public string $generalTotal = '0';
@@ -55,6 +63,7 @@ class Totals
      * @param  Item[]  $items
      * @param  int  $decimals  Decimals of the document currency
      * @param  string|null  $exchangeRate  Global exchange rate when the currency is not PYG
+     * @param  string  $globalDiscountPercentage  Global discount over the unit prices (F010)
      */
     public function __construct(
         array $items,
@@ -62,7 +71,8 @@ class Totals
         bool $withIva,
         int|float|string $rounding = 0,
         ?string $exchangeRate = null,
-        bool $withSubtotals = true
+        bool $withSubtotals = true,
+        string $globalDiscountPercentage = '0'
     ) {
         $this->withIva = $withIva;
         $this->withSubtotals = $withSubtotals;
@@ -90,7 +100,12 @@ class Totals
         $this->operationTotal = $withSubtotals
             ? Amount::sum([$this->exempt, $this->exonerated, $this->taxed5, $this->taxed10])
             : $round(array_map(fn (Item $item) => $item->total, $items));
-        $this->itemDiscounts = $round(array_map(fn (Item $item) => Amount::mul($item->discount, $item->quantity), $items));
+        $perQuantity = fn (callable $value) => $round(array_map(fn (Item $item) => Amount::mul($value($item), $item->quantity), $items));
+        $this->itemDiscounts = $perQuantity(fn (Item $item) => $item->discount);
+        $this->globalDiscounts = $perQuantity(fn (Item $item) => $item->globalDiscount);
+        $this->itemAdvances = $perQuantity(fn (Item $item) => $item->advance);
+        $this->globalAdvances = $perQuantity(fn (Item $item) => $item->globalAdvance);
+        $this->globalDiscountPercentage = $globalDiscountPercentage;
         $this->rounding = Amount::from($rounding);
         $this->generalTotal = Amount::sub($this->operationTotal, $this->rounding);
 
@@ -118,12 +133,12 @@ class Totals
             'taxed_10' => Amount::format($this->taxed10),
             'operation_total' => Amount::format($this->operationTotal),
             'item_discounts' => Amount::format($this->itemDiscounts),
-            'global_item_discounts' => '0',
-            'item_advances' => '0',
-            'global_advances' => '0',
-            'global_discount_percentage' => '0',
-            'total_discounts' => Amount::format($this->itemDiscounts),
-            'total_advances' => '0',
+            'global_item_discounts' => Amount::format($this->globalDiscounts),
+            'item_advances' => Amount::format($this->itemAdvances),
+            'global_advances' => Amount::format($this->globalAdvances),
+            'global_discount_percentage' => Amount::format($this->globalDiscountPercentage),
+            'total_discounts' => Amount::format(Amount::sum([$this->itemDiscounts, $this->globalDiscounts])),
+            'total_advances' => Amount::format(Amount::sum([$this->itemAdvances, $this->globalAdvances])),
             'rounding' => Amount::format($this->rounding, 4),
             'general_total' => Amount::format($this->generalTotal),
             'with_iva' => $this->withIva,

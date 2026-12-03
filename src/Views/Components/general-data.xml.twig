@@ -14,6 +14,16 @@
         <dCondTiCam>{{ exchange_rate_condition.code }}</dCondTiCam>
         <dTiCam>{{ exchange_rate }}</dTiCam>
         {% endif %}
+        {% if advance_condition is not null %}
+        <iCondAnt>{{ advance_condition.code }}</iCondAnt>
+        <dDesCondAnt>{{ advance_condition.name }}</dDesCondAnt>
+        {% endif %}
+        {% for obligation in obligations %}
+        <gOblAfe>
+            <cOblAfe>{{ obligation.code }}</cOblAfe>
+            <dDesOblAfe>{{ obligation.name }}</dDesOblAfe>
+        </gOblAfe>
+        {% endfor %}
     </gOpeCom>
     {% endif %}
     {% include 'Components/issuer.xml.twig' %}

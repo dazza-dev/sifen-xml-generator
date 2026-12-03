@@ -64,6 +64,15 @@ $cdc = $builder->getCdc();   // 44 dígitos
 - En ambiente de pruebas `dNomEmi` se reemplaza por el texto que exige SIFEN.
 - Si no se envían `payments` en una factura al contado, se informa un pago en efectivo por el total.
 
+Datos opcionales del documento:
+
+| Clave | Descripción |
+|---|---|
+| `global_discount_percentage` | Descuento global: se aplica a cada ítem como `unit_price * % / 100` (EA004) |
+| `advance_condition` | Obligatorio si algún ítem lleva `advance`: 1 anticipo global, 2 anticipo por ítem |
+| `obligations` | Hasta 11 códigos de obligaciones afectadas (NT 018), p. ej. `[700, 211]` |
+| `transport` | Solo factura: mismo formato que en la nota de remisión, todos los grupos opcionales |
+
 ### Notas de crédito y débito
 
 `DocumentBuilderFactory::CREDIT_NOTE` y `DocumentBuilderFactory::DEBIT_NOTE` usan los mismos datos que la factura, sin `transaction_type` ni pagos, y agregan:
@@ -178,6 +187,8 @@ El `receiver` de notificación y desconocimiento es `['type' => 1, 'name' => ...
 |---|---|---|
 | `unit` | `77` (UNI) | Código de unidad de medida |
 | `discount` | `0` | Descuento por unidad, IVA incluido |
+| `advance` | `0` | Anticipo por unidad, IVA incluido |
+| `advance_cdc` | — | CDC de la factura de anticipo |
 | `iva_affectation` | `1` | 1 gravado, 2 exonerado, 3 exento, 4 gravado parcial |
 | `iva_rate` | `10` | 5 o 10 |
 | `iva_proportion` | — | Porcentaje gravado, solo para gravado parcial |

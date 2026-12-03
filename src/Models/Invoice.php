@@ -19,6 +19,8 @@ class Invoice extends Document
 
     public CatalogItem $presenceIndicator;
 
+    public ?Transport $transport = null;
+
     /**
      * Invoice constructor
      */
@@ -28,6 +30,10 @@ class Invoice extends Document
 
         $this->presenceIndicator = new CatalogItem('indicadores-presencia', $data['presence_indicator'] ?? 1, $data['presence_indicator_description'] ?? null);
         $this->setOperationCondition($data);
+
+        if (isset($data['transport'])) {
+            $this->transport = new Transport($data['transport']);
+        }
     }
 
     /**
@@ -41,6 +47,7 @@ class Invoice extends Document
                 'presence_indicator' => $this->presenceIndicator->toArray(),
             ],
             'operation_condition' => $this->operationConditionToArray(),
+            ...($this->transport === null ? [] : ['transport' => $this->transport->toArray()]),
         ];
     }
 }

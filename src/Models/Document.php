@@ -69,6 +69,18 @@ class Document
 
     public ?string $exchangeRate = null;
 
+    /**
+     * Global discount over the unit price of every item (F010)
+     */
+    public string $globalDiscountPercentage = '0';
+
+    public ?CatalogItem $advanceCondition = null;
+
+    /**
+     * @var CatalogItem[]
+     */
+    public array $obligations = [];
+
     public Issuer $issuer;
 
     public Receiver $receiver;
@@ -120,8 +132,11 @@ class Document
             throw new InvalidArgumentException('El documento debe tener al menos un ítem.');
         }
 
+        $this->setReductions($data);
+        $this->setObligations($data['obligations'] ?? []);
+
         foreach ($data['items'] as $item) {
-            $this->items[] = new Item($item, $this->getDecimals());
+            $this->items[] = new Item($this->prepareItem($item), $this->getDecimals());
         }
 
         $this->totals = new Totals(
@@ -130,12 +145,66 @@ class Document
             $this->hasIva(),
             $data['rounding'] ?? 0,
             $this->exchangeRate,
-            $this->hasSubtotals()
+            $this->hasSubtotals(),
+            $this->globalDiscountPercentage
         );
 
         $this->setAssociatedDocuments($data['associated_documents'] ?? []);
         $this->validateUnnamedReceiver();
         $this->cdc = $this->buildCdc();
+    }
+
+    /**
+     * Set the global discount percentage and the advance condition
+     */
+    private function setReductions(array $data): void
+    {
+        $this->globalDiscountPercentage = Amount::from($data['global_discount_percentage'] ?? 0);
+
+        if (Amount::isNegative($this->globalDiscountPercentage) || bccomp($this->globalDiscountPercentage, '100', Amount::SCALE) >= 0) {
+            throw new InvalidArgumentException("'global_discount_percentage' debe estar entre 0 y 100.");
+        }
+
+        if (isset($data['advance_condition'])) {
+            $this->advanceCondition = new CatalogItem('condiciones-anticipo', $data['advance_condition']);
+        }
+    }
+
+    /**
+     * Set the affected obligations (NT 018)
+     */
+    private function setObligations(array $codes): void
+    {
+        if (count($codes) > 11) {
+            throw new InvalidArgumentException('Se admiten hasta 11 obligaciones afectadas.');
+        }
+
+        foreach ($codes as $code) {
+            $this->obligations[] = new CatalogItem('obligaciones-afectadas', $code);
+        }
+    }
+
+    /**
+     * Apply the global discount to an item and place its advance as global or particular
+     */
+    private function prepareItem(array $item): array
+    {
+        $unitPrice = Amount::from($item['unit_price'] ?? 0);
+        $item['global_discount'] = Amount::format(Amount::div(Amount::mul($unitPrice, $this->globalDiscountPercentage), '100'));
+        unset($item['global_advance']);
+
+        if (! Amount::isPositive(Amount::from($item['advance'] ?? 0))) {
+            return $item;
+        }
+
+        $condition = $this->advanceCondition ?? throw new InvalidArgumentException("Falta 'advance_condition' (1 global, 2 por ítem) cuando hay anticipos.");
+
+        if ((int) $condition->getCode() === 1) {
+            $item['global_advance'] = $item['advance'];
+            unset($item['advance']);
+        }
+
+        return $item;
     }
 
     /**
@@ -323,6 +392,8 @@ class Document
             ],
             'exchange_rate_condition' => $this->exchangeRateCondition?->toArray(),
             'exchange_rate' => $this->exchangeRate,
+            'advance_condition' => $this->advanceCondition?->toArray(),
+            'obligations' => array_map(fn (CatalogItem $obligation) => $obligation->toArray(), $this->obligations),
             'issuer' => $issuer,
             'receiver' => $this->receiver->toArray(),
             'items' => array_map(fn (Item $item) => $item->toArray(), $this->items),

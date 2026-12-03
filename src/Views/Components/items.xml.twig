@@ -6,6 +6,7 @@
     <dDesUniMed>{{ item.unit.abbreviation }}</dDesUniMed>
     <dCantProSer>{{ item.quantity }}</dCantProSer>
     {% if item.info is not empty %}<dInfItem>{{ item.info }}</dInfItem>{% endif %}
+    {% if item.advance_cdc is not null %}<dCDCAnticipo>{{ item.advance_cdc }}</dCDCAnticipo>{% endif %}
     {% if delivery_note is not defined %}
     <gValorItem>
         <dPUniProSer>{{ item.unit_price }}</dPUniProSer>
@@ -13,9 +14,9 @@
         <gValorRestaItem>
             <dDescItem>{{ item.discount }}</dDescItem>
             {% if item.discount_percentage is not null %}<dPorcDesIt>{{ item.discount_percentage }}</dPorcDesIt>{% endif %}
-            <dDescGloItem>0</dDescGloItem>
-            <dAntPreUniIt>0</dAntPreUniIt>
-            <dAntGloPreUniIt>0</dAntGloPreUniIt>
+            <dDescGloItem>{{ item.global_discount }}</dDescGloItem>
+            <dAntPreUniIt>{{ item.advance }}</dAntPreUniIt>
+            <dAntGloPreUniIt>{{ item.global_advance }}</dAntGloPreUniIt>
             <dTotOpeItem>{{ item.total }}</dTotOpeItem>
         </gValorRestaItem>
     </gValorItem>

@@ -3,6 +3,7 @@
 namespace DazzaDev\SifenXmlGenerator\Models;
 
 use DazzaDev\SifenXmlGenerator\Support\Amount;
+use DazzaDev\SifenXmlGenerator\Support\Cdc;
 use InvalidArgumentException;
 
 /**
@@ -32,6 +33,26 @@ class Item
     public string $unitPrice;
 
     public string $discount;
+
+    /**
+     * Global discount per unit (EA004)
+     */
+    public string $globalDiscount;
+
+    /**
+     * Particular advance per unit (EA006)
+     */
+    public string $advance;
+
+    /**
+     * Global advance per unit (EA007)
+     */
+    public string $globalAdvance;
+
+    /**
+     * CDC of the advance invoice (E719)
+     */
+    public ?string $advanceCdc = null;
 
     public ?string $info = null;
 
@@ -85,7 +106,15 @@ class Item
         $this->quantity = Amount::from($data['quantity']);
         $this->unitPrice = Amount::from($data['unit_price']);
         $this->discount = Amount::from($data['discount'] ?? 0);
+        $this->globalDiscount = Amount::from($data['global_discount'] ?? 0);
+        $this->advance = Amount::from($data['advance'] ?? 0);
+        $this->globalAdvance = Amount::from($data['global_advance'] ?? 0);
+        $this->advanceCdc = $data['advance_cdc'] ?? null;
         $this->info = $data['info'] ?? null;
+
+        if ($this->advanceCdc !== null && ! Cdc::isValid($this->advanceCdc)) {
+            throw new InvalidArgumentException("El CDC del anticipo del ítem {$this->code} no es válido.");
+        }
 
         $affectation = (int) ($data['iva_affectation'] ?? self::TAXED);
         $this->ivaAffectation = new CatalogItem('afectaciones-iva', $affectation);
@@ -105,6 +134,18 @@ class Item
         }
 
         $this->calculate();
+
+        if (Amount::isNegative($this->total)) {
+            throw new InvalidArgumentException("Los descuentos y anticipos del ítem {$this->code} superan su precio.");
+        }
+    }
+
+    /**
+     * Check if the item has discounts or advances
+     */
+    public function hasReductions(): bool
+    {
+        return Amount::isPositive(Amount::sum([$this->discount, $this->globalDiscount, $this->advance, $this->globalAdvance]));
     }
 
     /**
@@ -129,7 +170,8 @@ class Item
     private function calculate(): void
     {
         $this->grossTotal = Amount::mul($this->unitPrice, $this->quantity);
-        $this->total = Amount::mul(Amount::sub($this->unitPrice, $this->discount), $this->quantity);
+        $reductions = Amount::sum([$this->discount, $this->globalDiscount, $this->advance, $this->globalAdvance]);
+        $this->total = Amount::mul(Amount::sub($this->unitPrice, $reductions), $this->quantity);
 
         if (! $this->isTaxed()) {
             return;
@@ -166,6 +208,10 @@ class Item
             'gross_total' => Amount::format($this->grossTotal),
             'discount' => Amount::format($this->discount),
             'discount_percentage' => $discountPercentage,
+            'global_discount' => Amount::format($this->globalDiscount),
+            'advance' => Amount::format($this->advance),
+            'global_advance' => Amount::format($this->globalAdvance),
+            'advance_cdc' => $this->advanceCdc,
             'total' => Amount::format($this->total),
             'info' => $this->info,
             'iva' => [
