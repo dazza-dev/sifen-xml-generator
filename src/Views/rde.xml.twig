@@ -10,9 +10,11 @@
         {% include 'Components/general-data.xml.twig' %}
         <gDtipDE>
             {% if invoice is defined %}{% include 'Components/invoice.xml.twig' %}{% endif %}
+            {% if note is defined %}{% include 'Components/note.xml.twig' %}{% endif %}
             {% if operation_condition is defined %}{% include 'Components/operation-condition.xml.twig' %}{% endif %}
             {% include 'Components/items.xml.twig' %}
         </gDtipDE>
         {% include 'Components/totals.xml.twig' %}
+        {% include 'Components/associated-documents.xml.twig' %}
     </DE>
 </rDE>

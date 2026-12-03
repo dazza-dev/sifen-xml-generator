@@ -15,6 +15,11 @@ class Receiver
     public const TAXPAYER = 1;
 
     /**
+     * Operation with a final consumer (B2C)
+     */
+    public const CONSUMER_OPERATION = 2;
+
+    /**
      * Operation with a foreign receiver (B2F)
      */
     public const FOREIGN_OPERATION = 4;
@@ -80,6 +85,10 @@ class Receiver
         }
 
         if ($this->isUnnamed()) {
+            if ((int) $this->operationType->getCode() !== self::CONSUMER_OPERATION) {
+                throw new InvalidArgumentException('El receptor innominado solo se admite en operaciones B2C.');
+            }
+
             $this->name = 'Sin Nombre';
             $this->documentNumber = '0';
         }

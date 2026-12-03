@@ -64,6 +64,23 @@ $cdc = $builder->getCdc();   // 44 dígitos
 - En ambiente de pruebas `dNomEmi` se reemplaza por el texto que exige SIFEN.
 - Si no se envían `payments` en una factura al contado, se informa un pago en efectivo por el total.
 
+### Notas de crédito y débito
+
+`DocumentBuilderFactory::CREDIT_NOTE` y `DocumentBuilderFactory::DEBIT_NOTE` usan los mismos datos que la factura, sin `transaction_type` ni pagos, y agregan:
+
+```php
+'reason' => 2, // motivo de emisión: 1 a 8
+'associated_documents' => [
+    ['type' => 1, 'cdc' => '01800695631001001000005022026113010000007777'],
+    // Impreso:
+    // ['type' => 2, 'stamp_number' => '87654321', 'establishment' => '001', 'emission_point' => '001',
+    //  'number' => 345, 'document_type' => 1, 'date' => '2026-11-15'],
+],
+```
+
+- El CDC asociado tiene que ser del emisor o del RUC fusionado (`fused_ruc`, NT 023).
+- No admiten receptor innominado.
+
 ### Datos de los ítems
 
 | Clave | Por defecto | Descripción |

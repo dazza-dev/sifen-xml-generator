@@ -36,6 +36,11 @@ class Document
      */
     private const ITEM_IVA_TAX_TYPES = [1, 3, 4, 5];
 
+    /**
+     * Document types that may inform a fused RUC in associated documents (NT 023)
+     */
+    private const FUSED_RUC_TYPES = [5, 6, 7];
+
     public Environments $environment;
 
     public CatalogItem $documentType;
@@ -76,6 +81,11 @@ class Document
     public array $items = [];
 
     public Totals $totals;
+
+    /**
+     * @var AssociatedDocument[]
+     */
+    public array $associatedDocuments = [];
 
     public string $cdc;
 
@@ -124,8 +134,38 @@ class Document
             $this->exchangeRate
         );
 
+        $this->setAssociatedDocuments($data['associated_documents'] ?? []);
         $this->validateUnnamedReceiver();
         $this->cdc = $this->buildCdc();
+    }
+
+    /**
+     * Set associated documents (0 to 99) and check they belong to the issuer
+     */
+    private function setAssociatedDocuments(array $documents): void
+    {
+        if (count($documents) > 99) {
+            throw new InvalidArgumentException('Se admiten hasta 99 documentos asociados.');
+        }
+
+        $allowsFusedRuc = in_array((int) $this->documentType->getCode(), self::FUSED_RUC_TYPES, true);
+
+        foreach ($documents as $data) {
+            $document = new AssociatedDocument($data);
+
+            if ($document->fusedRuc !== null && ! $allowsFusedRuc) {
+                throw new InvalidArgumentException('El RUC fusionado solo se informa en notas de crédito, débito y remisión.');
+            }
+
+            $cdcRuc = $document->getCdcRuc();
+            $validRucs = array_filter([$this->issuer->ruc->number, $document->fusedRuc?->number]);
+
+            if ($cdcRuc !== null && ! in_array($cdcRuc, $validRucs, true)) {
+                throw new InvalidArgumentException("El CDC asociado {$document->cdc} no corresponde al RUC del emisor.");
+            }
+
+            $this->associatedDocuments[] = $document;
+        }
     }
 
     /**
@@ -280,6 +320,7 @@ class Document
             'items' => array_map(fn (Item $item) => $item->toArray(), $this->items),
             'item_iva' => $this->hasItemIva(),
             'totals' => $this->totals->toArray(),
+            'associated_documents' => array_map(fn (AssociatedDocument $document) => $document->toArray(), $this->associatedDocuments),
         ];
     }
 }

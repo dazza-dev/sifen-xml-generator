@@ -1,0 +1,23 @@
+{% for document in associated_documents %}
+<gCamDEAsoc>
+    <iTipDocAso>{{ document.type.code }}</iTipDocAso>
+    <dDesTipDocAso>{{ document.type.name }}</dDesTipDocAso>
+    {% if document.cdc is not null %}<dCdCDERef>{{ document.cdc }}</dCdCDERef>{% endif %}
+    {% if document.printed is not null %}
+    <dNTimDI>{{ document.printed.stamp_number }}</dNTimDI>
+    <dEstDocAso>{{ document.printed.establishment }}</dEstDocAso>
+    <dPExpDocAso>{{ document.printed.emission_point }}</dPExpDocAso>
+    <dNumDocAso>{{ document.printed.number }}</dNumDocAso>
+    <iTipoDocAso>{{ document.printed.document_type.code }}</iTipoDocAso>
+    <dDTipoDocAso>{{ document.printed.document_type.name }}</dDTipoDocAso>
+    <dFecEmiDI>{{ document.printed.date }}</dFecEmiDI>
+    {% endif %}
+    {% if document.certificate is not null %}
+    <iTipCons>{{ document.certificate.type.code }}</iTipCons>
+    <dDesTipCons>{{ document.certificate.type.name }}</dDesTipCons>
+    {% if document.certificate.number is not null %}<dNumCons>{{ document.certificate.number }}</dNumCons>{% endif %}
+    {% if document.certificate.control_code is not null %}<dNumControl>{{ document.certificate.control_code }}</dNumControl>{% endif %}
+    {% endif %}
+    {% if document.fused_ruc is not null %}<dRucFus>{{ document.fused_ruc }}</dRucFus>{% endif %}
+</gCamDEAsoc>
+{% endfor %}
