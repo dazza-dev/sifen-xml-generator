@@ -22,6 +22,11 @@ class Item
 
     public const PARTIALLY_TAXED = 4;
 
+    /**
+     * First item description required by the SIFEN test guide
+     */
+    public const TEST_DESCRIPTION = 'DOCUMENTO ELECTRÓNICO SIN VALOR COMERCIAL NI FISCAL - GENERADO EN AMBIENTE DE PRUEBA';
+
     public string $code;
 
     public string $description;

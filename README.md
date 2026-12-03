@@ -61,7 +61,7 @@ $cdc = $builder->getCdc();   // 44 dígitos
 
 - Departamento y distrito se toman del código de ciudad (`city`) de la tabla geográfica de la DNIT.
 - Los subtotales, IVA (incluido gravado parcial, NT 013) y totales se calculan desde los ítems.
-- En ambiente de pruebas `dNomEmi` se reemplaza por el texto que exige SIFEN.
+- En ambiente de pruebas `dNomEmi` se reemplaza por el texto que exige el MT (validación 1263) y la descripción del primer ítem por el que pide la Guía de Pruebas (`Item::TEST_DESCRIPTION`).
 - Si no se envían `payments` en una factura al contado, se informa un pago en efectivo por el total.
 
 Datos opcionales del documento:

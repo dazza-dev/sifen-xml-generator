@@ -5,6 +5,7 @@ namespace DazzaDev\SifenXmlGenerator\Tests;
 use DazzaDev\SifenXmlGenerator\Enums\Environments;
 use DazzaDev\SifenXmlGenerator\Factories\DocumentBuilderFactory;
 use DazzaDev\SifenXmlGenerator\Models\Issuer;
+use DazzaDev\SifenXmlGenerator\Models\Item;
 use DazzaDev\SifenXmlGenerator\Support\Cdc;
 use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
@@ -31,6 +32,8 @@ class InvoiceBuilderTest extends TestCase
         $this->assertMatchesRegularExpression('/^0180069563\d00100100000012202612021123456789\d$/', $cdc);
         $this->assertSame($cdc, $this->value($xml, '//s:DE/@Id'));
         $this->assertSame(Issuer::TEST_NAME, $this->value($xml, '//s:gEmis/s:dNomEmi'));
+        $this->assertSame(Item::TEST_DESCRIPTION, $this->value($xml, '//s:gCamItem[1]/s:dDesProSer'));
+        $this->assertSame('Licencia mensual', $this->value($xml, '//s:gCamItem[2]/s:dDesProSer'));
         $this->assertSame('2026-12-02T10:15:30', $this->value($xml, '//s:dFeEmiDE'));
         $this->assertSame('300000', $this->value($xml, '//s:dSub10'));
         $this->assertSame('300000', $this->value($xml, '//s:dTotGralOpe'));
@@ -42,11 +45,12 @@ class InvoiceBuilderTest extends TestCase
         $this->assertStringNotContainsString("\n", $xml->saveXML($xml->documentElement));
     }
 
-    public function test_production_keeps_issuer_name(): void
+    public function test_production_keeps_issuer_name_and_item_description(): void
     {
         $xml = DocumentBuilderFactory::createInvoice(Environments::PRODUCTION, $this->invoiceData())->getXml();
 
         $this->assertSame('Empresa de Prueba S.A.', $this->value($xml, '//s:gEmis/s:dNomEmi'));
+        $this->assertSame('Servicio de soporte', $this->value($xml, '//s:gCamItem[1]/s:dDesProSer'));
     }
 
     public function test_mixed_iva_affectations(): void

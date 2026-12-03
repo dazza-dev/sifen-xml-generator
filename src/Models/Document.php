@@ -367,9 +367,11 @@ class Document
     public function toArray(): array
     {
         $issuer = $this->issuer->toArray();
+        $items = array_map(fn (Item $item) => $item->toArray(), $this->items);
 
         if ($this->environment->isTest()) {
             $issuer['name'] = Issuer::TEST_NAME;
+            $items[0]['description'] = Item::TEST_DESCRIPTION;
         }
 
         return [
@@ -396,7 +398,7 @@ class Document
             'obligations' => array_map(fn (CatalogItem $obligation) => $obligation->toArray(), $this->obligations),
             'issuer' => $issuer,
             'receiver' => $this->receiver->toArray(),
-            'items' => array_map(fn (Item $item) => $item->toArray(), $this->items),
+            'items' => $items,
             'item_iva' => $this->hasItemIva(),
             'totals' => $this->totals->toArray(),
             'associated_documents' => array_map(fn (AssociatedDocument $document) => $document->toArray(), $this->associatedDocuments),
