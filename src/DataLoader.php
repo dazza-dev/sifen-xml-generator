@@ -70,6 +70,33 @@ class DataLoader
     }
 
     /**
+     * Names of the available catalogs
+     *
+     * @return string[]
+     */
+    public static function catalogs(): array
+    {
+        $names = array_map(fn (string $path) => basename($path, '.json'), glob(__DIR__.'/Data/*.json') ?: []);
+        sort($names);
+
+        return $names;
+    }
+
+    /**
+     * Get every item of the catalog
+     *
+     * @return array<int, array>
+     */
+    public function all(): array
+    {
+        if (! isset(self::$dataCache[$this->filename])) {
+            $this->loadData();
+        }
+
+        return array_values(self::$dataCache[$this->filename]);
+    }
+
+    /**
      * Get data by code
      */
     public function getByCode(int|string $code): array

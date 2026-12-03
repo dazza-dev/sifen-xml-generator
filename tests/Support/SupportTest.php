@@ -2,6 +2,7 @@
 
 namespace DazzaDev\SifenXmlGenerator\Tests\Support;
 
+use DazzaDev\SifenXmlGenerator\DataLoader;
 use DazzaDev\SifenXmlGenerator\Enums\Environments;
 use DazzaDev\SifenXmlGenerator\Support\Amount;
 use DazzaDev\SifenXmlGenerator\Support\Cdc;
@@ -59,6 +60,18 @@ class SupportTest extends TestCase
             .'&cHashQR=97ddbb3c1e7d65af03a70ffe21f2b34846ab1c89e0566c35222086766b7374ed',
             $url
         );
+    }
+
+    public function test_catalogs_can_be_listed(): void
+    {
+        $catalogs = DataLoader::catalogs();
+
+        $this->assertContains('tipos-documento', $catalogs);
+        $this->assertContains('unidades-medida', $catalogs);
+
+        $documents = (new DataLoader('tipos-documento'))->all();
+        $this->assertSame('1', (string) $documents[0]['code']);
+        $this->assertArrayHasKey('name', $documents[0]);
     }
 
     public function test_amount_rounds_half_up_and_trims_zeros(): void
