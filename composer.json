@@ -1,0 +1,42 @@
+{
+  "name": "dazza-dev/sifen-xml-generator",
+  "description": "Paquete para generar el XML de los documentos electrónicos (Factura, Autofactura, Nota de crédito, Nota de débito y Nota de remisión) y eventos del SIFEN (Paraguay).",
+  "keywords": [
+    "sifen",
+    "dnit",
+    "xml",
+    "factura electrónica",
+    "e-kuatia",
+    "paraguay"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-bcmath": "*",
+    "ext-dom": "*",
+    "twig/twig": "^3.19"
+  },
+  "config": {
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "optimize-autoloader": true
+  },
+  "minimum-stability": "stable",
+  "authors": [
+    {
+      "name": "Andres Daza",
+      "email": "adaza90@outlook.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "DazzaDev\\SifenXmlGenerator\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "DazzaDev\\SifenXmlGenerator\\Tests\\": "tests/"
+    }
+  }
+}
