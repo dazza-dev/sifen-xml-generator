@@ -1,0 +1,27 @@
+<gEmis>
+    <dRucEm>{{ issuer.ruc.number }}</dRucEm>
+    <dDVEmi>{{ issuer.ruc.check_digit }}</dDVEmi>
+    <iTipCont>{{ issuer.taxpayer_type.code }}</iTipCont>
+    {% if issuer.regime_type is not null %}<cTipReg>{{ issuer.regime_type.code }}</cTipReg>{% endif %}
+    <dNomEmi>{{ issuer.name }}</dNomEmi>
+    {% if issuer.trade_name is not empty %}<dNomFanEmi>{{ issuer.trade_name }}</dNomFanEmi>{% endif %}
+    <dDirEmi>{{ issuer.address }}</dDirEmi>
+    <dNumCas>{{ issuer.house_number }}</dNumCas>
+    {% if issuer.address_complement_1 is not empty %}<dCompDir1>{{ issuer.address_complement_1 }}</dCompDir1>{% endif %}
+    {% if issuer.address_complement_2 is not empty %}<dCompDir2>{{ issuer.address_complement_2 }}</dCompDir2>{% endif %}
+    <cDepEmi>{{ issuer.department.code }}</cDepEmi>
+    <dDesDepEmi>{{ issuer.department.name }}</dDesDepEmi>
+    <cDisEmi>{{ issuer.district.code }}</cDisEmi>
+    <dDesDisEmi>{{ issuer.district.name }}</dDesDisEmi>
+    <cCiuEmi>{{ issuer.city.code }}</cCiuEmi>
+    <dDesCiuEmi>{{ issuer.city.name }}</dDesCiuEmi>
+    <dTelEmi>{{ issuer.phone }}</dTelEmi>
+    <dEmailE>{{ issuer.email }}</dEmailE>
+    {% if issuer.branch_name is not empty %}<dDenSuc>{{ issuer.branch_name }}</dDenSuc>{% endif %}
+    {% for activity in issuer.economic_activities %}
+    <gActEco>
+        <cActEco>{{ activity.code }}</cActEco>
+        <dDesActEco>{{ activity.description }}</dDesActEco>
+    </gActEco>
+    {% endfor %}
+</gEmis>

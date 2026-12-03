@@ -1,0 +1,10 @@
+<gTimb>
+    <iTiDE>{{ document_type.code }}</iTiDE>
+    <dDesTiDE>{{ document_type.name }}</dDesTiDE>
+    <dNumTim>{{ stamp.number }}</dNumTim>
+    <dEst>{{ stamp.establishment }}</dEst>
+    <dPunExp>{{ stamp.emission_point }}</dPunExp>
+    <dNumDoc>{{ number }}</dNumDoc>
+    {% if stamp.serie is not empty %}<dSerieNum>{{ stamp.serie }}</dSerieNum>{% endif %}
+    <dFeIniT>{{ stamp.start_date }}</dFeIniT>
+</gTimb>

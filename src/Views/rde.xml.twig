@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rDE xmlns="http://ekuatia.set.gov.py/sifen/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ekuatia.set.gov.py/sifen/xsd siRecepDE_v150.xsd">
+    <dVerFor>150</dVerFor>
+    <DE Id="{{ cdc }}">
+        <dDVId>{{ cdc_check_digit }}</dDVId>
+        <dFecFirma>{{ signature_date }}</dFecFirma>
+        <dSisFact>1</dSisFact>
+        {% include 'Components/operation.xml.twig' %}
+        {% include 'Components/stamp.xml.twig' %}
+        {% include 'Components/general-data.xml.twig' %}
+        <gDtipDE>
+            {% if invoice is defined %}{% include 'Components/invoice.xml.twig' %}{% endif %}
+            {% if operation_condition is defined %}{% include 'Components/operation-condition.xml.twig' %}{% endif %}
+            {% include 'Components/items.xml.twig' %}
+        </gDtipDE>
+        {% include 'Components/totals.xml.twig' %}
+    </DE>
+</rDE>

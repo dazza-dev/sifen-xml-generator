@@ -1,0 +1,29 @@
+<gTotSub>
+    <dSubExe>{{ totals.exempt }}</dSubExe>
+    <dSubExo>{{ totals.exonerated }}</dSubExo>
+    {% if totals.with_iva %}
+    <dSub5>{{ totals.taxed_5 }}</dSub5>
+    <dSub10>{{ totals.taxed_10 }}</dSub10>
+    {% endif %}
+    <dTotOpe>{{ totals.operation_total }}</dTotOpe>
+    <dTotDesc>{{ totals.item_discounts }}</dTotDesc>
+    <dTotDescGlotem>{{ totals.global_item_discounts }}</dTotDescGlotem>
+    <dTotAntItem>{{ totals.item_advances }}</dTotAntItem>
+    <dTotAnt>{{ totals.global_advances }}</dTotAnt>
+    <dPorcDescTotal>{{ totals.global_discount_percentage }}</dPorcDescTotal>
+    <dDescTotal>{{ totals.total_discounts }}</dDescTotal>
+    <dAnticipo>{{ totals.total_advances }}</dAnticipo>
+    <dRedon>{{ totals.rounding }}</dRedon>
+    <dTotGralOpe>{{ totals.general_total }}</dTotGralOpe>
+    {% if totals.with_iva %}
+    <dIVA5>{{ totals.iva_5 }}</dIVA5>
+    <dIVA10>{{ totals.iva_10 }}</dIVA10>
+    <dLiqTotIVA5>{{ totals.rounding_iva_5 }}</dLiqTotIVA5>
+    <dLiqTotIVA10>{{ totals.rounding_iva_10 }}</dLiqTotIVA10>
+    <dTotIVA>{{ totals.iva_total }}</dTotIVA>
+    <dBaseGrav5>{{ totals.iva_base_5 }}</dBaseGrav5>
+    <dBaseGrav10>{{ totals.iva_base_10 }}</dBaseGrav10>
+    <dTBasGraIVA>{{ totals.iva_base_total }}</dTBasGraIVA>
+    {% endif %}
+    {% if totals.general_total_gs is not null %}<dTotalGs>{{ totals.general_total_gs }}</dTotalGs>{% endif %}
+</gTotSub>

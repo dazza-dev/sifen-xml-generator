@@ -1,0 +1,33 @@
+{% for item in items %}
+<gCamItem>
+    <dCodInt>{{ item.code }}</dCodInt>
+    <dDesProSer>{{ item.description }}</dDesProSer>
+    <cUniMed>{{ item.unit.code }}</cUniMed>
+    <dDesUniMed>{{ item.unit.abbreviation }}</dDesUniMed>
+    <dCantProSer>{{ item.quantity }}</dCantProSer>
+    {% if item.info is not empty %}<dInfItem>{{ item.info }}</dInfItem>{% endif %}
+    <gValorItem>
+        <dPUniProSer>{{ item.unit_price }}</dPUniProSer>
+        <dTotBruOpeItem>{{ item.gross_total }}</dTotBruOpeItem>
+        <gValorRestaItem>
+            <dDescItem>{{ item.discount }}</dDescItem>
+            {% if item.discount_percentage is not null %}<dPorcDesIt>{{ item.discount_percentage }}</dPorcDesIt>{% endif %}
+            <dDescGloItem>0</dDescGloItem>
+            <dAntPreUniIt>0</dAntPreUniIt>
+            <dAntGloPreUniIt>0</dAntGloPreUniIt>
+            <dTotOpeItem>{{ item.total }}</dTotOpeItem>
+        </gValorRestaItem>
+    </gValorItem>
+    {% if item_iva %}
+    <gCamIVA>
+        <iAfecIVA>{{ item.iva.affectation.code }}</iAfecIVA>
+        <dDesAfecIVA>{{ item.iva.affectation.name }}</dDesAfecIVA>
+        <dPropIVA>{{ item.iva.proportion }}</dPropIVA>
+        <dTasaIVA>{{ item.iva.rate }}</dTasaIVA>
+        <dBasGravIVA>{{ item.iva.base }}</dBasGravIVA>
+        <dLiqIVAItem>{{ item.iva.amount }}</dLiqIVAItem>
+        <dBasExe>{{ item.iva.exempt_base }}</dBasExe>
+    </gCamIVA>
+    {% endif %}
+</gCamItem>
+{% endfor %}

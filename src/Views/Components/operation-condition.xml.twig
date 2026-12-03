@@ -1,0 +1,53 @@
+<gCamCond>
+    <iCondOpe>{{ operation_condition.condition.code }}</iCondOpe>
+    <dDCondOpe>{{ operation_condition.condition.name }}</dDCondOpe>
+    {% for payment in operation_condition.payments %}
+    <gPaConEIni>
+        <iTiPago>{{ payment.type.code }}</iTiPago>
+        <dDesTiPag>{{ payment.type.name }}</dDesTiPag>
+        <dMonTiPag>{{ payment.amount }}</dMonTiPag>
+        <cMoneTiPag>{{ payment.currency.code }}</cMoneTiPag>
+        <dDMoneTiPag>{{ payment.currency.name }}</dDMoneTiPag>
+        {% if payment.exchange_rate is not null %}<dTiCamTiPag>{{ payment.exchange_rate }}</dTiCamTiPag>{% endif %}
+        {% if payment.card is not null %}
+        <gPagTarCD>
+            <iDenTarj>{{ payment.card.brand.code }}</iDenTarj>
+            <dDesDenTarj>{{ payment.card.brand.name }}</dDesDenTarj>
+            {% if payment.card.processor_name is not empty %}<dRSProTar>{{ payment.card.processor_name }}</dRSProTar>{% endif %}
+            {% if payment.card.processor_ruc is not null %}
+            <dRUCProTar>{{ payment.card.processor_ruc.number }}</dRUCProTar>
+            <dDVProTar>{{ payment.card.processor_ruc.check_digit }}</dDVProTar>
+            {% endif %}
+            <iForProPa>{{ payment.card.processing.code }}</iForProPa>
+            {% if payment.card.authorization_code is not empty %}<dCodAuOpe>{{ payment.card.authorization_code }}</dCodAuOpe>{% endif %}
+            {% if payment.card.holder_name is not empty %}<dNomTit>{{ payment.card.holder_name }}</dNomTit>{% endif %}
+            {% if payment.card.last_digits is not empty %}<dNumTarj>{{ payment.card.last_digits }}</dNumTarj>{% endif %}
+        </gPagTarCD>
+        {% endif %}
+        {% if payment.check is not null %}
+        <gPagCheq>
+            <dNumCheq>{{ payment.check.number }}</dNumCheq>
+            <dBcoEmi>{{ payment.check.bank }}</dBcoEmi>
+        </gPagCheq>
+        {% endif %}
+    </gPaConEIni>
+    {% endfor %}
+    {% if operation_condition.credit is not null %}
+    {% set credit = operation_condition.credit %}
+    <gPagCred>
+        <iCondCred>{{ credit.condition.code }}</iCondCred>
+        <dDCondCred>{{ credit.condition.name }}</dDCondCred>
+        {% if credit.term is not null %}<dPlazoCre>{{ credit.term }}</dPlazoCre>{% endif %}
+        {% if credit.installments_count is not null %}<dCuotas>{{ credit.installments_count }}</dCuotas>{% endif %}
+        {% if credit.down_payment is not null %}<dMonEnt>{{ credit.down_payment }}</dMonEnt>{% endif %}
+        {% for installment in credit.installments %}
+        <gCuotas>
+            <cMoneCuo>{{ installment.currency.code }}</cMoneCuo>
+            <dDMoneCuo>{{ installment.currency.name }}</dDMoneCuo>
+            <dMonCuota>{{ installment.amount }}</dMonCuota>
+            {% if installment.due_date is not empty %}<dVencCuo>{{ installment.due_date }}</dVencCuo>{% endif %}
+        </gCuotas>
+        {% endfor %}
+    </gPagCred>
+    {% endif %}
+</gCamCond>
