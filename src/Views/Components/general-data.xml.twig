@@ -1,5 +1,6 @@
 <gDatGralOpe>
     <dFeEmiDE>{{ date }}</dFeEmiDE>
+    {% if delivery_note is not defined %}
     <gOpeCom>
         {% if transaction_type is not null %}
         <iTipTra>{{ transaction_type.code }}</iTipTra>
@@ -14,6 +15,7 @@
         <dTiCam>{{ exchange_rate }}</dTiCam>
         {% endif %}
     </gOpeCom>
+    {% endif %}
     {% include 'Components/issuer.xml.twig' %}
     {% include 'Components/receiver.xml.twig' %}
 </gDatGralOpe>

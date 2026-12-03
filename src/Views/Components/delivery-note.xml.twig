@@ -1,0 +1,9 @@
+<gCamNRE>
+    <iMotEmiNR>{{ delivery_note.reason.code }}</iMotEmiNR>
+    <dDesMotEmiNR>{{ delivery_note.reason.name }}</dDesMotEmiNR>
+    <iRespEmiNR>{{ delivery_note.responsible.code }}</iRespEmiNR>
+    <dDesRespEmiNR>{{ delivery_note.responsible.name }}</dDesRespEmiNR>
+    <dKmR>{{ delivery_note.km }}</dKmR>
+    {% if delivery_note.future_invoice_date is not null %}<dFecEm>{{ delivery_note.future_invoice_date }}</dFecEm>{% endif %}
+    {% if delivery_note.freight_cost is not null %}<cPreFle>{{ delivery_note.freight_cost }}</cPreFle>{% endif %}
+</gCamNRE>

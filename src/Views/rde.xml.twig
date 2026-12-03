@@ -12,10 +12,12 @@
             {% if invoice is defined %}{% include 'Components/invoice.xml.twig' %}{% endif %}
             {% if self_invoice is defined %}{% include 'Components/self-invoice.xml.twig' %}{% endif %}
             {% if note is defined %}{% include 'Components/note.xml.twig' %}{% endif %}
+            {% if delivery_note is defined %}{% include 'Components/delivery-note.xml.twig' %}{% endif %}
             {% if operation_condition is defined %}{% include 'Components/operation-condition.xml.twig' %}{% endif %}
             {% include 'Components/items.xml.twig' %}
+            {% if transport is defined %}{% include 'Components/transport.xml.twig' %}{% endif %}
         </gDtipDE>
-        {% include 'Components/totals.xml.twig' %}
+        {% if delivery_note is not defined %}{% include 'Components/totals.xml.twig' %}{% endif %}
         {% include 'Components/associated-documents.xml.twig' %}
     </DE>
 </rDE>

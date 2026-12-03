@@ -6,6 +6,7 @@
     <dDesUniMed>{{ item.unit.abbreviation }}</dDesUniMed>
     <dCantProSer>{{ item.quantity }}</dCantProSer>
     {% if item.info is not empty %}<dInfItem>{{ item.info }}</dInfItem>{% endif %}
+    {% if delivery_note is not defined %}
     <gValorItem>
         <dPUniProSer>{{ item.unit_price }}</dPUniProSer>
         <dTotBruOpeItem>{{ item.gross_total }}</dTotBruOpeItem>
@@ -18,6 +19,7 @@
             <dTotOpeItem>{{ item.total }}</dTotOpeItem>
         </gValorRestaItem>
     </gValorItem>
+    {% endif %}
     {% if item_iva %}
     <gCamIVA>
         <iAfecIVA>{{ item.iva.affectation.code }}</iAfecIVA>

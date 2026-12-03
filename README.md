@@ -105,6 +105,46 @@ $cdc = $builder->getCdc();   // 44 dígitos
 - Solo contado, solo PYG (NT 012) y sin descuentos.
 - No informa IVA por ítem ni subtotales por afectación.
 
+### Nota de remisión
+
+`DocumentBuilderFactory::DELIVERY_NOTE` usa emisor, receptor e ítems sin precio (`unit_price` no hace falta) y agrega:
+
+```php
+'reason' => 1,          // motivo de emisión: 1 a 14, o 99 con 'reason_description'
+'responsible' => 1,     // 1 emisor de la factura … 5 agente de transporte
+'km' => 25,             // kilómetros estimados del recorrido
+// 'future_invoice_date' => '2026-12-10', 'freight_cost' => 50000,
+'transport' => [
+    'type' => 2,                    // 1 propio, 2 tercero
+    'modality' => 1,                // 1 terrestre, 2 fluvial, 3 aéreo, 4 multimodal
+    'freight_responsible' => 1,
+    'start_date' => '2026-12-03',
+    'end_date' => '2026-12-04',
+    'departure' => ['address' => 'Depósito central', 'house_number' => '100', 'city' => 1],
+    'deliveries' => [
+        ['address' => 'Sucursal San Lorenzo', 'house_number' => '250', 'city' => 1],
+    ],
+    'vehicles' => [
+        ['type' => 'Camión', 'brand' => 'Mercedes', 'identification_type' => 2, 'plate' => 'ABC1234'],
+    ],
+    'carrier' => [
+        'nature' => 1,              // 1 contribuyente (ruc), 2 no contribuyente (document_type + document_number)
+        'ruc' => '80000001-3',
+        'name' => 'Transportes S.A.',
+        'driver_document_number' => '1234567',
+        'driver_name' => 'Juan Pérez',
+        'fiscal_address' => 'Avda. Eusebio Ayala 1500',
+        'driver_address' => 'Calle 1 entre 2 y 3',
+    ],
+],
+```
+
+- No informa operación comercial, valores de ítems, IVA, condición de operación ni totales.
+- `carrier` es opcional solo en transporte terrestre con vehículos identificados por número (`identification_type` 1).
+- Transporte aéreo exige `flight_number` en cada vehículo; importación (motivo 5) exige `import_dispatch_number`.
+- Traslado entre locales (motivo 7): el RUC del receptor tiene que ser el del emisor.
+- Documentos asociados opcionales, solo facturas.
+
 ### Datos de los ítems
 
 | Clave | Por defecto | Descripción |
