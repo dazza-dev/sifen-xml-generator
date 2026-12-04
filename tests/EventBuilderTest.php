@@ -38,6 +38,15 @@ class EventBuilderTest extends TestCase
         $this->assertSame('Error en el precio', $this->value($xml, '//s:rGeVeCan/s:mOtEve'));
     }
 
+    public function test_event_group_keeps_the_schema_instance_namespace_in_use(): void
+    {
+        $xml = $this->xml(EventBuilderFactory::CANCELLATION, ['cdc' => $this->cdc(), 'reason' => 'Error en el precio']);
+        $schemaLocation = 'http://ekuatia.set.gov.py/sifen/xsd siRecepEvento_v150.xsd';
+
+        $this->assertSame($schemaLocation, $this->value($xml, '/s:gGroupGesEve/@xsi:schemaLocation'));
+        $this->assertSame($schemaLocation, $this->value($xml, '//s:rGesEve/@xsi:schemaLocation'));
+    }
+
     public function test_disablement_is_valid_against_xsd(): void
     {
         $xml = $this->xml(EventBuilderFactory::DISABLEMENT, [
