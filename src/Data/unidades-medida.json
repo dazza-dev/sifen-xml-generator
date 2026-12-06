@@ -1,0 +1,322 @@
+[
+  {
+    "code": "77",
+    "name": "Unidad",
+    "abbreviation": "UNI"
+  },
+  {
+    "code": "79",
+    "name": "Kilogramos s/ metro cuadrado",
+    "abbreviation": "kg/m2"
+  },
+  {
+    "code": "83",
+    "name": "Kilogramos",
+    "abbreviation": "kg"
+  },
+  {
+    "code": "86",
+    "name": "Gramos",
+    "abbreviation": "g"
+  },
+  {
+    "code": "87",
+    "name": "Metros",
+    "abbreviation": "m"
+  },
+  {
+    "code": "88",
+    "name": "Mililitros",
+    "abbreviation": "ML"
+  },
+  {
+    "code": "89",
+    "name": "Litros",
+    "abbreviation": "LT"
+  },
+  {
+    "code": "90",
+    "name": "Miligramos",
+    "abbreviation": "MG"
+  },
+  {
+    "code": "91",
+    "name": "Centimetros",
+    "abbreviation": "CM"
+  },
+  {
+    "code": "92",
+    "name": "Centimetros cuadrados",
+    "abbreviation": "CM2"
+  },
+  {
+    "code": "93",
+    "name": "Centimetros cubicos",
+    "abbreviation": "CM3"
+  },
+  {
+    "code": "94",
+    "name": "Pulgadas",
+    "abbreviation": "PUL"
+  },
+  {
+    "code": "95",
+    "name": "Milímetros",
+    "abbreviation": "MM"
+  },
+  {
+    "code": "96",
+    "name": "Milímetros cuadrados",
+    "abbreviation": "MM2"
+  },
+  {
+    "code": "97",
+    "name": "Año",
+    "abbreviation": "AA"
+  },
+  {
+    "code": "98",
+    "name": "Mes",
+    "abbreviation": "ME"
+  },
+  {
+    "code": "99",
+    "name": "Tonelada",
+    "abbreviation": "TN"
+  },
+  {
+    "code": "100",
+    "name": "Hora",
+    "abbreviation": "Hs"
+  },
+  {
+    "code": "101",
+    "name": "Minuto",
+    "abbreviation": "Mi"
+  },
+  {
+    "code": "102",
+    "name": "Día",
+    "abbreviation": "Di"
+  },
+  {
+    "code": "103",
+    "name": "Yardas",
+    "abbreviation": "Ya"
+  },
+  {
+    "code": "104",
+    "name": "Determinación",
+    "abbreviation": "DET"
+  },
+  {
+    "code": "108",
+    "name": "Metros",
+    "abbreviation": "MT"
+  },
+  {
+    "code": "109",
+    "name": "Metros cuadrados",
+    "abbreviation": "M2"
+  },
+  {
+    "code": "110",
+    "name": "Metros cúbicos",
+    "abbreviation": "M3"
+  },
+  {
+    "code": "111",
+    "name": "Bovinas",
+    "abbreviation": "4A"
+  },
+  {
+    "code": "112",
+    "name": "Curie",
+    "abbreviation": "Ci"
+  },
+  {
+    "code": "113",
+    "name": "Docena",
+    "abbreviation": "DOC"
+  },
+  {
+    "code": "114",
+    "name": "Galones (US) (3,7843 LT)",
+    "abbreviation": "GLL"
+  },
+  {
+    "code": "115",
+    "name": "Gruesas",
+    "abbreviation": "GRO"
+  },
+  {
+    "code": "116",
+    "name": "Kilogramo Bruto",
+    "abbreviation": "E4"
+  },
+  {
+    "code": "117",
+    "name": "Kits",
+    "abbreviation": "KT"
+  },
+  {
+    "code": "118",
+    "name": "Microcurie",
+    "abbreviation": "M5"
+  },
+  {
+    "code": "119",
+    "name": "Milicurie",
+    "abbreviation": "MCU"
+  },
+  {
+    "code": "120",
+    "name": "Millar",
+    "abbreviation": "MIL"
+  },
+  {
+    "code": "121",
+    "name": "Par",
+    "abbreviation": "PAR"
+  },
+  {
+    "code": "122",
+    "name": "Pies",
+    "abbreviation": "FOT"
+  },
+  {
+    "code": "123",
+    "name": "Pies Cuadradas",
+    "abbreviation": "FTK"
+  },
+  {
+    "code": "124",
+    "name": "Piezas",
+    "abbreviation": "PCE"
+  },
+  {
+    "code": "125",
+    "name": "Quilate",
+    "abbreviation": "KLT"
+  },
+  {
+    "code": "126",
+    "name": "Resmas",
+    "abbreviation": "RM"
+  },
+  {
+    "code": "127",
+    "name": "Rollos",
+    "abbreviation": "RO"
+  },
+  {
+    "code": "128",
+    "name": "1000 Kilowatt Hora",
+    "abbreviation": "kWh"
+  },
+  {
+    "code": "129",
+    "name": "Mazos",
+    "abbreviation": "U(JGO)"
+  },
+  {
+    "code": "130",
+    "name": "Tambores",
+    "abbreviation": "DR"
+  },
+  {
+    "code": "131",
+    "name": "Caja",
+    "abbreviation": "BX"
+  },
+  {
+    "code": "132",
+    "name": "Juego",
+    "abbreviation": "SET"
+  },
+  {
+    "code": "133",
+    "name": "Paquete",
+    "abbreviation": "PK"
+  },
+  {
+    "code": "134",
+    "name": "Bolsa",
+    "abbreviation": "BG"
+  },
+  {
+    "code": "135",
+    "name": "Docena Par",
+    "abbreviation": "DPC"
+  },
+  {
+    "code": "136",
+    "name": "Pote",
+    "abbreviation": "JR"
+  },
+  {
+    "code": "137",
+    "name": "Fardos",
+    "abbreviation": "BL"
+  },
+  {
+    "code": "138",
+    "name": "Bulto",
+    "abbreviation": "AB"
+  },
+  {
+    "code": "139",
+    "name": "Cesta",
+    "abbreviation": "BK"
+  },
+  {
+    "code": "140",
+    "name": "Peso Base",
+    "abbreviation": "BW"
+  },
+  {
+    "code": "569",
+    "name": "Ración",
+    "abbreviation": "ración"
+  },
+  {
+    "code": "625",
+    "name": "Kilómetros",
+    "abbreviation": "Km"
+  },
+  {
+    "code": "660",
+    "name": "Metro lineal",
+    "abbreviation": "ml"
+  },
+  {
+    "code": "666",
+    "name": "Segundo",
+    "abbreviation": "Se"
+  },
+  {
+    "code": "869",
+    "name": "Hectáreas",
+    "abbreviation": "ha"
+  },
+  {
+    "code": "885",
+    "name": "Unidad Medida Global",
+    "abbreviation": "GL"
+  },
+  {
+    "code": "891",
+    "name": "Por Milaje",
+    "abbreviation": "pm"
+  },
+  {
+    "code": "2329",
+    "name": "Unidad Internacional",
+    "abbreviation": "UI"
+  },
+  {
+    "code": "2366",
+    "name": "Costo Por Mil",
+    "abbreviation": "CPM"
+  }
+]

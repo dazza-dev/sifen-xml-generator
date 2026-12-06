@@ -1,0 +1,10 @@
+[
+  {
+    "code": "1",
+    "name": "Número de identificación del vehículo"
+  },
+  {
+    "code": "2",
+    "name": "Número de matrícula del vehículo"
+  }
+]

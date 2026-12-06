@@ -1,0 +1,22 @@
+[
+  {
+    "code": "1",
+    "name": "Emisor de la Factura Electrónica"
+  },
+  {
+    "code": "2",
+    "name": "Receptor de la Factura Electrónica"
+  },
+  {
+    "code": "3",
+    "name": "Tercero"
+  },
+  {
+    "code": "4",
+    "name": "Agente intermediario del transporte (cuando intervenga)"
+  },
+  {
+    "code": "5",
+    "name": "Transporte propio"
+  }
+]

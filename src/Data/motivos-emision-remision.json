@@ -1,0 +1,62 @@
+[
+  {
+    "code": "1",
+    "name": "Traslado por ventas"
+  },
+  {
+    "code": "2",
+    "name": "Traslado por consignación"
+  },
+  {
+    "code": "3",
+    "name": "Exportación"
+  },
+  {
+    "code": "4",
+    "name": "Traslado por compra"
+  },
+  {
+    "code": "5",
+    "name": "Importación"
+  },
+  {
+    "code": "6",
+    "name": "Traslado por devolución"
+  },
+  {
+    "code": "7",
+    "name": "Traslado entre locales de la empresa"
+  },
+  {
+    "code": "8",
+    "name": "Traslado de bienes por transformación"
+  },
+  {
+    "code": "9",
+    "name": "Traslado de bienes para reparación"
+  },
+  {
+    "code": "10",
+    "name": "Traslado por emisor móvil"
+  },
+  {
+    "code": "11",
+    "name": "Exhibición o Demostración"
+  },
+  {
+    "code": "12",
+    "name": "Participación en ferias"
+  },
+  {
+    "code": "13",
+    "name": "Traslado de encomienda"
+  },
+  {
+    "code": "14",
+    "name": "Decomiso"
+  },
+  {
+    "code": "99",
+    "name": "Otro"
+  }
+]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gGroupGesEve xmlns="http://ekuatia.set.gov.py/sifen/xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://ekuatia.set.gov.py/sifen/xsd siRecepEvento_v150.xsd">
+    <rGesEve xsi:schemaLocation="http://ekuatia.set.gov.py/sifen/xsd siRecepEvento_v150.xsd">
+        <rEve Id="{{ id }}">
+            <dFecFirma>{{ signature_date }}</dFecFirma>
+            <dVerFor>150</dVerFor>
+            <gGroupTiEvt>
+                {% include 'Events/' ~ group ~ '.xml.twig' %}
+            </gGroupTiEvt>
+        </rEve>
+    </rGesEve>
+</gGroupGesEve>

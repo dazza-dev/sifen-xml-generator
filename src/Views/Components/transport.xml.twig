@@ -1,0 +1,67 @@
+<gTransp>
+    {% if transport.type is not null %}
+    <iTipTrans>{{ transport.type.code }}</iTipTrans>
+    <dDesTipTrans>{{ transport.type.name }}</dDesTipTrans>
+    {% endif %}
+    <iModTrans>{{ transport.modality.code }}</iModTrans>
+    <dDesModTrans>{{ transport.modality.name }}</dDesModTrans>
+    <iRespFlete>{{ transport.freight_responsible.code }}</iRespFlete>
+    {% if transport.negotiation_condition is not null %}<cCondNeg>{{ transport.negotiation_condition.code }}</cCondNeg>{% endif %}
+    {% if transport.manifest_number is not empty %}<dNuManif>{{ transport.manifest_number }}</dNuManif>{% endif %}
+    {% if transport.import_dispatch_number is not empty %}<dNuDespImp>{{ transport.import_dispatch_number }}</dNuDespImp>{% endif %}
+    {% if transport.start_date is not null %}
+    <dIniTras>{{ transport.start_date }}</dIniTras>
+    <dFinTras>{{ transport.end_date }}</dFinTras>
+    {% endif %}
+    {% if transport.destination_country is not null %}
+    <cPaisDest>{{ transport.destination_country.code }}</cPaisDest>
+    <dDesPaisDest>{{ transport.destination_country.name }}</dDesPaisDest>
+    {% endif %}
+    {% if transport.departure is not null %}
+    {% include 'Components/place.xml.twig' with {place: transport.departure, tag: 'gCamSal', suffix: 'Sal'} only %}
+    {% endif %}
+    {% for delivery in transport.deliveries %}
+    {% include 'Components/place.xml.twig' with {place: delivery, tag: 'gCamEnt', suffix: 'Ent'} only %}
+    {% endfor %}
+    {% for vehicle in transport.vehicles %}
+    <gVehTras>
+        <dTiVehTras>{{ vehicle.type }}</dTiVehTras>
+        <dMarVeh>{{ vehicle.brand }}</dMarVeh>
+        <dTipIdenVeh>{{ vehicle.identification_type }}</dTipIdenVeh>
+        {% if vehicle.identification_number is not null %}<dNroIDVeh>{{ vehicle.identification_number }}</dNroIDVeh>{% endif %}
+        {% if vehicle.additional_data is not empty %}<dAdicVeh>{{ vehicle.additional_data }}</dAdicVeh>{% endif %}
+        {% if vehicle.plate is not null %}<dNroMatVeh>{{ vehicle.plate }}</dNroMatVeh>{% endif %}
+        {% if vehicle.flight_number is not null %}<dNroVuelo>{{ vehicle.flight_number }}</dNroVuelo>{% endif %}
+    </gVehTras>
+    {% endfor %}
+    {% if transport.carrier is not null %}
+    {% set carrier = transport.carrier %}
+    <gCamTrans>
+        <iNatTrans>{{ carrier.nature }}</iNatTrans>
+        <dNomTrans>{{ carrier.name }}</dNomTrans>
+        {% if carrier.ruc is not null %}
+        <dRucTrans>{{ carrier.ruc.number }}</dRucTrans>
+        <dDVTrans>{{ carrier.ruc.check_digit }}</dDVTrans>
+        {% endif %}
+        {% if carrier.document_type is not null %}
+        <iTipIDTrans>{{ carrier.document_type.code }}</iTipIDTrans>
+        <dDTipIDTrans>{{ carrier.document_type.name }}</dDTipIDTrans>
+        <dNumIDTrans>{{ carrier.document_number }}</dNumIDTrans>
+        {% endif %}
+        {% if carrier.nationality is not null %}
+        <cNacTrans>{{ carrier.nationality.code }}</cNacTrans>
+        <dDesNacTrans>{{ carrier.nationality.name }}</dDesNacTrans>
+        {% endif %}
+        <dNumIDChof>{{ carrier.driver_document_number }}</dNumIDChof>
+        <dNomChof>{{ carrier.driver_name }}</dNomChof>
+        <dDomFisc>{{ carrier.fiscal_address }}</dDomFisc>
+        <dDirChof>{{ carrier.driver_address }}</dDirChof>
+        {% if carrier.agent_name is not empty %}<dNombAg>{{ carrier.agent_name }}</dNombAg>{% endif %}
+        {% if carrier.agent_ruc is not null %}
+        <dRucAg>{{ carrier.agent_ruc.number }}</dRucAg>
+        <dDVAg>{{ carrier.agent_ruc.check_digit }}</dDVAg>
+        {% endif %}
+        {% if carrier.agent_address is not empty %}<dDirAge>{{ carrier.agent_address }}</dDirAge>{% endif %}
+    </gCamTrans>
+    {% endif %}
+</gTransp>

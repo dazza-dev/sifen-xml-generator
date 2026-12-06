@@ -1,0 +1,18 @@
+[
+  {
+    "code": "1",
+    "name": "Factura"
+  },
+  {
+    "code": "2",
+    "name": "Nota de crédito"
+  },
+  {
+    "code": "3",
+    "name": "Nota de débito"
+  },
+  {
+    "code": "4",
+    "name": "Nota de remisión"
+  }
+]

@@ -1,0 +1,7 @@
+<gOpeDE>
+    <iTipEmi>{{ emission_type.code }}</iTipEmi>
+    <dDesTipEmi>{{ emission_type.name }}</dDesTipEmi>
+    <dCodSeg>{{ security_code }}</dCodSeg>
+    {% if issuer_info is not empty %}<dInfoEmi>{{ issuer_info }}</dInfoEmi>{% endif %}
+    {% if fiscal_info is not empty %}<dInfoFisc>{{ fiscal_info }}</dInfoFisc>{% endif %}
+</gOpeDE>

@@ -1,0 +1,13 @@
+<{{ tag }}>
+    <dDirLoc{{ suffix }}>{{ place.address }}</dDirLoc{{ suffix }}>
+    <dNumCas{{ suffix }}>{{ place.house_number }}</dNumCas{{ suffix }}>
+    {% if place.address_complement_1 is not empty %}<dComp1{{ suffix }}>{{ place.address_complement_1 }}</dComp1{{ suffix }}>{% endif %}
+    {% if place.address_complement_2 is not empty %}<dComp2{{ suffix }}>{{ place.address_complement_2 }}</dComp2{{ suffix }}>{% endif %}
+    <cDep{{ suffix }}>{{ place.location.department.code }}</cDep{{ suffix }}>
+    <dDesDep{{ suffix }}>{{ place.location.department.name }}</dDesDep{{ suffix }}>
+    <cDis{{ suffix }}>{{ place.location.district.code }}</cDis{{ suffix }}>
+    <dDesDis{{ suffix }}>{{ place.location.district.name }}</dDesDis{{ suffix }}>
+    <cCiu{{ suffix }}>{{ place.location.city.code }}</cCiu{{ suffix }}>
+    <dDesCiu{{ suffix }}>{{ place.location.city.name }}</dDesCiu{{ suffix }}>
+    {% if place.phone is not empty %}<dTel{{ suffix }}>{{ place.phone }}</dTel{{ suffix }}>{% endif %}
+</{{ tag }}>

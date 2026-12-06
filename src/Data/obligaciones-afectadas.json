@@ -1,0 +1,46 @@
+[
+  {
+    "code": "113",
+    "name": "IMPUESTO A LA RENTA IRACIS - REGÍMENES ESPECIALES"
+  },
+  {
+    "code": "143",
+    "name": "TRIBUTO UNICO MAQUILA"
+  },
+  {
+    "code": "211",
+    "name": "IMPUESTO AL VALOR AGREGADO - GRAVADAS Y EXONERADAS - EXPORTADORES"
+  },
+  {
+    "code": "311",
+    "name": "IMPUESTO SELECTIVO AL CONSUMO - GENERAL"
+  },
+  {
+    "code": "321",
+    "name": "IMPUESTO SELECTIVO AL CONSUMO COMBUSTIBLES"
+  },
+  {
+    "code": "700",
+    "name": "IMPUESTO A LA RENTA EMPRESARIAL - RÉGIMEN GENERAL"
+  },
+  {
+    "code": "701",
+    "name": "IMPUESTO A LA RENTA EMPRESARIAL - SIMPLE"
+  },
+  {
+    "code": "702",
+    "name": "IMPUESTO A LA RENTA EMPRESARIAL - RESIMPLE"
+  },
+  {
+    "code": "703",
+    "name": "IMPUESTO DE ZONA FRANCA"
+  },
+  {
+    "code": "715",
+    "name": "IMPUESTO A LA RENTA PERSONAL - SERVICIOS PERSONALES"
+  },
+  {
+    "code": "716",
+    "name": "IMPUESTO A LA RENTA PERSONAL - RENTAS Y GANANCIAS DE CAPITAL"
+  }
+]

@@ -1,0 +1,24 @@
+{% set seller = self_invoice.seller %}
+<gCamAE>
+    <iNatVen>{{ seller.nature.code }}</iNatVen>
+    <dDesNatVen>{{ seller.nature.name }}</dDesNatVen>
+    <iTipIDVen>{{ seller.document_type.code }}</iTipIDVen>
+    <dDTipIDVen>{{ seller.document_type.name }}</dDTipIDVen>
+    <dNumIDVen>{{ seller.document_number }}</dNumIDVen>
+    <dNomVen>{{ seller.name }}</dNomVen>
+    <dDirVen>{{ seller.address }}</dDirVen>
+    <dNumCasVen>{{ seller.house_number }}</dNumCasVen>
+    <cDepVen>{{ seller.location.department.code }}</cDepVen>
+    <dDesDepVen>{{ seller.location.department.name }}</dDesDepVen>
+    <cDisVen>{{ seller.location.district.code }}</cDisVen>
+    <dDesDisVen>{{ seller.location.district.name }}</dDesDisVen>
+    <cCiuVen>{{ seller.location.city.code }}</cCiuVen>
+    <dDesCiuVen>{{ seller.location.city.name }}</dDesCiuVen>
+    <dDirProv>{{ seller.transaction_address }}</dDirProv>
+    <cDepProv>{{ seller.transaction_location.department.code }}</cDepProv>
+    <dDesDepProv>{{ seller.transaction_location.department.name }}</dDesDepProv>
+    <cDisProv>{{ seller.transaction_location.district.code }}</cDisProv>
+    <dDesDisProv>{{ seller.transaction_location.district.name }}</dDesDisProv>
+    <cCiuProv>{{ seller.transaction_location.city.code }}</cCiuProv>
+    <dDesCiuProv>{{ seller.transaction_location.city.name }}</dDesCiuProv>
+</gCamAE>

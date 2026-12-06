@@ -1,0 +1,22 @@
+[
+  {
+    "code": "1",
+    "name": "IVA"
+  },
+  {
+    "code": "2",
+    "name": "ISC"
+  },
+  {
+    "code": "3",
+    "name": "Renta"
+  },
+  {
+    "code": "4",
+    "name": "Ninguno"
+  },
+  {
+    "code": "5",
+    "name": "IVA - Renta"
+  }
+]

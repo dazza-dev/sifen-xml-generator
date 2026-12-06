@@ -1,0 +1,46 @@
+<rGeVeTr>
+    <Id>{{ event.cdc }}</Id>
+    <dMotEv>{{ event.reason }}</dMotEv>
+    {% if event.delivery is not null %}
+    {% set delivery = event.delivery %}
+    <cDepEnt>{{ delivery.location.department.code }}</cDepEnt>
+    <dDesDepEnt>{{ delivery.location.department.name }}</dDesDepEnt>
+    <cDisEnt>{{ delivery.location.district.code }}</cDisEnt>
+    <dDesDisEnt>{{ delivery.location.district.name }}</dDesDisEnt>
+    <cCiuEnt>{{ delivery.location.city.code }}</cCiuEnt>
+    <dDesCiuEnt>{{ delivery.location.city.name }}</dDesCiuEnt>
+    <dDirEnt>{{ delivery.address }}</dDirEnt>
+    <dNumCas>{{ delivery.house_number }}</dNumCas>
+    {% if delivery.address_complement_1 is not empty %}<dCompDir1>{{ delivery.address_complement_1 }}</dCompDir1>{% endif %}
+    {% endif %}
+    {% if event.driver is not null %}
+    <dNomChof>{{ event.driver.name }}</dNomChof>
+    <dNumIDChof>{{ event.driver.document_number }}</dNumIDChof>
+    {% endif %}
+    {% if event.carrier is not null %}
+    {% set carrier = event.carrier %}
+    <iNatTrans>{{ carrier.nature }}</iNatTrans>
+    {% if carrier.ruc is not null %}
+    <dRucTrans>{{ carrier.ruc.number }}</dRucTrans>
+    <dDVTrans>{{ carrier.ruc.check_digit }}</dDVTrans>
+    {% endif %}
+    <dNomTrans>{{ carrier.name }}</dNomTrans>
+    {% if carrier.document_type is not null %}
+    <iTipIDTrans>{{ carrier.document_type.code }}</iTipIDTrans>
+    <dDTipIDTrans>{{ carrier.document_type.name }}</dDTipIDTrans>
+    <dNumIDTrans>{{ carrier.document_number }}</dNumIDTrans>
+    {% endif %}
+    {% endif %}
+    {% if event.vehicle is not null %}
+    {% set vehicle = event.vehicle %}
+    <iTipTrans>{{ vehicle.transport_type.code }}</iTipTrans>
+    <dDesTipTrans>{{ vehicle.transport_type.name }}</dDesTipTrans>
+    <iModTrans>{{ vehicle.modality.code }}</iModTrans>
+    <dDesModTrans>{{ vehicle.modality.name }}</dDesModTrans>
+    <dTiVehTras>{{ vehicle.type }}</dTiVehTras>
+    <dMarVeh>{{ vehicle.brand }}</dMarVeh>
+    <dTipIdenVeh>{{ vehicle.identification_type }}</dTipIdenVeh>
+    {% if vehicle.identification_number is not null %}<dNroIDVeh>{{ vehicle.identification_number }}</dNroIDVeh>{% endif %}
+    {% if vehicle.plate is not null %}<dNroMatVeh>{{ vehicle.plate }}</dNroMatVeh>{% endif %}
+    {% endif %}
+</rGeVeTr>

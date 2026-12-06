@@ -1,0 +1,26 @@
+[
+  {
+    "code": "1",
+    "name": "Gasolina"
+  },
+  {
+    "code": "2",
+    "name": "Diésel"
+  },
+  {
+    "code": "3",
+    "name": "Etanol"
+  },
+  {
+    "code": "4",
+    "name": "GNV"
+  },
+  {
+    "code": "5",
+    "name": "Flex"
+  },
+  {
+    "code": "9",
+    "name": "Otro"
+  }
+]

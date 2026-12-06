@@ -1,0 +1,18 @@
+[
+  {
+    "code": "1",
+    "name": "Gravado IVA"
+  },
+  {
+    "code": "2",
+    "name": "Exonerado (Art. 100 - Ley 6380/2019)"
+  },
+  {
+    "code": "3",
+    "name": "Exento"
+  },
+  {
+    "code": "4",
+    "name": "Gravado parcial (Grav- Exento)"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "code": "1",
+    "name": "Venta a representante"
+  },
+  {
+    "code": "2",
+    "name": "Venta al Consumidor final"
+  },
+  {
+    "code": "3",
+    "name": "Venta a gobierno"
+  },
+  {
+    "code": "4",
+    "name": "Venta a flota de vehículos"
+  }
+]

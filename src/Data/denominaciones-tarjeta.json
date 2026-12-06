@@ -1,0 +1,30 @@
+[
+  {
+    "code": "1",
+    "name": "Visa"
+  },
+  {
+    "code": "2",
+    "name": "Mastercard"
+  },
+  {
+    "code": "3",
+    "name": "American Express"
+  },
+  {
+    "code": "4",
+    "name": "Maestro"
+  },
+  {
+    "code": "5",
+    "name": "Panal"
+  },
+  {
+    "code": "6",
+    "name": "Cabal"
+  },
+  {
+    "code": "99",
+    "name": "Otro"
+  }
+]
